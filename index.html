@@ -393,6 +393,15 @@
       filter: grayscale(0%);
     }
 
+    /* Illustrated hero portrait (2026-11-15): capped at 620px so the drawing
+       reads as a spot illustration, and masked so the shoulders dissolve into
+       the page instead of ending on the source image's hard bottom edge. */
+    .hero-portrait--doodle {
+      max-width: 620px;
+      -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+    }
+
     .social-proof {
       display: flex;
       align-items: center;
@@ -949,7 +958,7 @@
 
         <p class="hero-subtitle fi fi-d2">Application Security-focused student engineering secure software with RBAC, PostgreSQL RLS, hardened APIs. Based in Colombo, open to remote/hybrid AppSec internships.</p>
 
-        <img src="assets/portrait.jpg" alt="Himath Rajapaksha — Application Security Engineer" width="1469" height="1071" class="hero-portrait fi fi-d5" loading="eager">
+        <img src="assets/portrait-doodle.gif" data-still="assets/portrait-doodle.png" alt="Himath Rajapaksha — illustrated portrait" width="732" height="765" class="hero-portrait hero-portrait--doodle fi fi-d5" loading="eager">
       </div>
     </div>
   </section>
@@ -1393,6 +1402,23 @@
 
       announce();
       window.setInterval(cycle, CYCLE);
+    })();
+
+    // Hero portrait — a GIF cannot honour prefers-reduced-motion by itself:
+    // swap in the still frame when motion is reduced, and back when it is not.
+    (function() {
+      var art = document.querySelector('.hero-portrait--doodle');
+      if (!art || !art.getAttribute('data-still')) return;
+      var animSrc = art.getAttribute('src');
+      var stillSrc = art.getAttribute('data-still');
+      var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function apply() {
+        var want = mq.matches ? stillSrc : animSrc;
+        if (art.getAttribute('src') !== want) art.setAttribute('src', want);
+      }
+      if (mq.addEventListener) mq.addEventListener('change', apply);
+      else if (mq.addListener) mq.addListener(apply);
+      apply();
     })();
 
     // Scroll-triggered fade-in
