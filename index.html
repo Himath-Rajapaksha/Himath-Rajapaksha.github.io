@@ -87,11 +87,11 @@
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --bg: #8EC3F7;
-      --text: #08213A;
-      --accent: #0B4384;
-      --muted: #2C4763;
-      --border: rgba(8, 33, 58, 0.18);
+      --bg: #FFFFFF;
+      --text: #1A1A1A;
+      --accent: #E85D4A;
+      --muted: #6B6B6B;
+      --border: #E8E6E1;
       --card-bg: #FFFFFF;
       --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
@@ -216,7 +216,7 @@
 
     .hero-content {
       position: relative;
-      z-index: auto; /* no stacking context: the portrait's multiply blend needs the page background as backdrop */
+      z-index: 2;
     }
 
     .eyebrow {
@@ -227,8 +227,8 @@
       font-weight: 600;
       letter-spacing: 0.06em;
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.38);
-      border: 1px solid rgba(11, 31, 42, 0.16);
+      background: rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(0, 0, 0, 0.08);
       border-radius: 20px;
       padding: 6px 14px;
       margin-bottom: 24px;
@@ -340,12 +340,12 @@
     .btn-primary {
       background: var(--text);
       color: white;
-      box-shadow: 0 4px 20px rgba(8, 33, 58, 0.2);
+      box-shadow: 0 4px 20px rgba(26, 26, 26, 0.2);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(8, 33, 58, 0.3);
+      box-shadow: 0 8px 28px rgba(26, 26, 26, 0.3);
     }
 
     .btn-ghost {
@@ -363,7 +363,7 @@
       margin-top: 1rem;
       font-size: 0.95rem;
       font-weight: 400;
-      color: var(--muted);
+      color: #888;
       line-height: 1.6;
       max-width: 700px;
       margin-left: auto;
@@ -393,12 +393,12 @@
       filter: grayscale(0%);
     }
 
-    /* Illustrated hero portrait (art swapped 2026-12-06): capped at 620px so the
-       drawing reads as a spot illustration, and masked so the shoulders dissolve
-       into the page instead of ending on the source image's hard bottom edge. */
+    /* Illustrated hero portrait (art swapped 2026-12-06): capped at 620px so
+       the drawing reads as a spot illustration, and masked so the shoulders
+       dissolve into the page instead of ending on the source image's hard
+       bottom edge. */
     .hero-portrait--doodle {
       max-width: 620px;
-      mix-blend-mode: multiply;
       -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
       mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
     }
@@ -449,7 +449,7 @@
        ============================================ */
     .marquee-section {
       padding: 60px 0 40px;
-      background: transparent;
+      background: #fff;
       overflow: hidden;
     }
 
@@ -480,17 +480,17 @@
       padding: 10px 24px;
       margin: 0 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.78);
+      background: #f5f5f7;
       font-size: 14px;
       font-weight: 500;
-      color: var(--text);
+      color: #1d1d1f;
       white-space: nowrap;
       flex-shrink: 0;
       transition: background 0.2s;
     }
 
     .marquee-item:hover {
-      background: #fff;
+      background: #e8e8ed;
     }
 
     .marquee-item svg {
@@ -519,7 +519,7 @@
        ============================================ */
     .projects {
       padding: 100px 0 80px;
-      background: transparent;
+      background: #fff;
     }
 
     .projects-header {
@@ -794,26 +794,26 @@
     }
 
     .btn-dark {
-      background: var(--text);
+      background: #1a1a1a;
       color: #fff;
     }
 
     .btn-dark:hover {
-      background: #123a5c;
+      background: #333;
     }
 
     .btn-light {
-      background: rgba(255, 255, 255, 0.72);
-      color: var(--text);
+      background: #f0f0f0;
+      color: #1a1a1a;
     }
 
     .btn-light:hover {
-      background: rgba(255, 255, 255, 0.95);
+      background: #e0e0e0;
     }
 
     .contact-info {
       font-size: 0.85rem;
-      color: var(--muted);
+      color: #999;
       text-align: center;
       margin-bottom: 0;
     }
@@ -825,21 +825,21 @@
        FOOTER
        ============================================ */
     .footer {
-      border-top: 1px solid rgba(11, 31, 42, 0.18);
+      border-top: 1px solid #ddd;
       padding: 2rem 0 1.5rem;
       text-align: center;
     }
 
     .footer-copy {
       font-size: 0.75rem;
-      color: var(--muted);
+      color: #999;
       text-align: center;
       margin-bottom: 0;
     }
 
     .footer-contact {
       font-size: 0.8rem;
-      color: var(--muted);
+      color: #aaa;
       text-align: center;
       margin-bottom: 0;
     }
@@ -853,7 +853,7 @@
 
     .footer-links a {
       font-size: 0.85rem;
-      color: var(--muted);
+      color: #666;
       text-decoration: none;
       transition: color 0.2s;
     }
@@ -954,6 +954,8 @@
             <span class="flip-word is-active" aria-hidden="true">FullStack Security Developer</span>
             <span class="flip-word" aria-hidden="true">DevSecOps Architect</span>
             <span class="flip-word" aria-hidden="true">Application Security Engineer</span>
+            <span class="flip-word" aria-hidden="true">IT Support</span>
+            <span class="flip-word" aria-hidden="true">Security Operations</span>
           </span>
         </h1>
 
