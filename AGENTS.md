@@ -60,6 +60,8 @@ Himath-Rajapaksha/                  # working dir (not a git repo)
         ├── Huddl.png, AFO.png, Cap.png
         ├── devpad.png, shipnotes.png, whitespace.png, smartcrm.png, kickblast.png, sadl.png, 3y3.png   # regenerated 2026-10-27 replacing the six SVG placeholder tiles — 3 live screenshots + 4 Apple-style mock tiles
         ├── founder-skill.png, bytesmith.png, prompt-vault.png   # 2026-11-02 skills+prompts batch — 2 mocks (founder-skill, prompt-vault) + 1 live hero capture (bytesmith), all 1672×941
+        ├── j0bhunter.png, goblins-grimoire.png, shadeshift.png   # 2026-12-08 batch — headless-Chrome mocks, 1672×941
+        ├── passy.png               # 2026-12-08 batch — live capture of passy-nine.vercel.app, 1672×941
         └── og-cover.png            # 2026-11-14 social preview card (1200×630) — the og:image / twitter:image target, type-led with the hero portrait on the right
 ```
 
@@ -139,6 +141,8 @@ here, don't reopen the closed ones.
 16. **CHANGED (2026-12-06, owner-directed): new hero animation** — the hero art is now `assets/himath-work-animated.gif` (734×764, 80 frames × 50 ms, loop 0, 77 KB) with still `assets/himath-work-animated.png` (51 KB) for reduced motion; the 2026-11-15 `portrait-doodle.*` pair is retired and removed. Source was the owner's 960×882 GIF (blink + tie loop) with a `#F9F7F8` plate and a 145 px top margin: cropped to the union ink bbox + 28 px padding (52,118,786,882), near-white pixels (min channel > 232) flattened to pure `#FFF` so the plate vanishes on the white page, then re-encoded with PIL's optimiser (19 → 10 colours; the art is flat, so nothing is lost). Do not point the hero at an uncropped export: the off-white plate shows as a faint rectangle and the figure shrinks inside the 620 px cap. `assets/portrait.jpg` (studio photo) stays retired source art and still feeds the social card. Reduced-motion users get the PNG via the `data-still` swap — keep the two assets in the same crop.
 
 17. **REVERTED (2026-12-06, owner-directed): the blue page field was rejected.** A `#8EC3F7` field with a hue-matched palette (ink `#08213A`, muted `#2C4763`, accent `#0B4384`, border `rgba(8,33,58,.18)`), translucent-white chips/buttons, transparent section bands and ink-mixed shadows shipped for a few hours; the owner asked to keep the default coordination, so `:root` and every retuned rule are back to the deployed white-page values (`--bg #FFFFFF`, `--text #1A1A1A`, `--accent #E85D4A`, `--muted #6B6B6B`, `--border #E8E6E1`, opaque `.projects`/`.marquee-section`, `#888/#999/#666/#aaa` page greys). Do not re-apply the blue variant without a new owner directive. The trial build outside the repo at `blue-preview/` is now history, not a target.
+
+18. **RESOLVED (2026-12-08): 18-card grid (agent-skill + tooling batch)** — `j0bhunter`, `goblins-grimoire`, `passy` and `shadeshift` added as two pair rows between bytesmith and prompt-vault. Grid = eight pair-rows (16 regular) + two full-width rows (prompt-vault, 3y3) — no empty cell. Tiles all 1672×941: j0bhunter / goblins-grimoire / shadeshift are HTML mocks rendered in headless Chrome (Inter, no live deploy); passy is a live capture of `passy-nine.vercel.app` (viewport 1248×702 at 2×, downscaled) with the phrase filled so the generated password is visible. Card links: GitHub for the three repos, the Vercel deployment for Passy. A project-name oddity to remember: the ShadeShift asset is `shadeshift.png` (lowercase, matching the other tile filenames) while the repo is `ShadeShift`.
 
 ## Do not
 
