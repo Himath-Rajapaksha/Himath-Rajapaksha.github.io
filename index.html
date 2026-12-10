@@ -74,9 +74,11 @@
   }
   </script>
 
+  <link rel="preload" href="assets/fonts/NeueHaasDisplayBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/NeueHaasDisplayRoman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Keeps scroll-reveal content visible when JavaScript is unavailable -->
   <noscript>
@@ -86,6 +88,23 @@
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
+    /* Neue Haas Grotesk Display Pro — Bold for the hero headline, Roman for
+       every other piece of text. Subset to Latin, 14-15 KB each. */
+    @font-face {
+      font-family: 'Neue Haas Grotesk Display';
+      src: url('assets/fonts/NeueHaasDisplayRoman.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Neue Haas Grotesk Display';
+      src: url('assets/fonts/NeueHaasDisplayBold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --bg: #FFFFFF;
       --text: #1A1A1A;
@@ -93,7 +112,7 @@
       --muted: #6B6B6B;
       --border: #E8E6E1;
       --card-bg: #FFFFFF;
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --sans: 'Neue Haas Grotesk Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
 
     html { scroll-behavior: smooth; }
@@ -108,90 +127,6 @@
 
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
-
-    /* ============================================
-       CIR-TABS NAVIGATION
-       ============================================ */
-    .cir-tabs {
-      position: fixed;
-      top: 1.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 100;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px;
-      background: rgba(255, 255, 255, 0.6);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      border-radius: 999px;
-      box-shadow:
-        0 1px 1px rgba(14, 17, 22, 0.04),
-        0 20px 40px -24px rgba(14, 17, 22, 0.18),
-        inset 0 0.5px 0 rgba(255, 255, 255, 0.6);
-      font-family: var(--sans);
-      transition: background 0.3s, box-shadow 0.3s;
-    }
-
-    .cir-tabs:hover {
-      background: rgba(255, 255, 255, 0.75);
-    }
-
-    .cir-tabs input[type="radio"] {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .cir-tabs label {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 36px;
-      padding: 0 18px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-                  color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .cir-tabs label:hover {
-      color: var(--text);
-    }
-
-    .cir-tabs input[type="radio"]:checked + label {
-      background: var(--text);
-      color: #FFFFFF;
-      box-shadow:
-        0 1px 1px rgba(14, 17, 22, 0.06),
-        0 8px 18px -10px rgba(14, 17, 22, 0.5);
-    }
-
-    .cir-tabs input[type="radio"]:focus-visible + label {
-      box-shadow: 0 0 0 3px rgba(232, 93, 74, 0.32);
-    }
-
-    @media (max-width: 640px) {
-      .cir-tabs {
-        top: 1rem;
-        padding: 4px;
-      }
-      .cir-tabs label {
-        height: 32px;
-        padding: 0 12px;
-        font-size: 12px;
-      }
-      .cir-tabs .tab-hidden {
-        display: none;
-      }
-    }
 
     /* ============================================
        CONTAINER
@@ -256,7 +191,7 @@
 
     .headline {
       font-size: clamp(36px, 8vw, 72px);
-      font-weight: 400;
+      font-weight: 700;
       color: var(--text);
       line-height: 1.05;
       letter-spacing: -0.02em;
@@ -274,9 +209,9 @@
       grid-area: 1 / 1;
       line-height: 1.2;
       white-space: normal;
-      font-family: 'Space Grotesk', var(--sans);
-      font-weight: 600;
-      letter-spacing: -0.032em;
+      font-family: var(--sans);
+      font-weight: 700;
+      letter-spacing: -0.028em;
       visibility: hidden;
     }
 
@@ -539,6 +474,224 @@
         padding: 8px 18px;
         font-size: 13px;
       }
+    }
+
+    /* ============================================
+       PROJECTS — PERSPECTIVE CAROUSEL (merged preview)
+       ============================================ */
+    .pgx {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+      padding: 96px 24px 72px;
+      background: #fff;
+      outline: none;
+    }
+    .pgx:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+
+    .pgx-wash {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      /* Fade the colour field out at both section edges with a mask instead of
+         painting white bars on top: the field then dissolves into whatever is
+         behind it (white page *or* the tech-sticker wallpaper) with no hard
+         seam. The distances match the old feather bars. */
+      -webkit-mask-image: linear-gradient(to bottom,
+        transparent 0,
+        rgba(0,0,0,.06) 48px,
+        rgba(0,0,0,.20) 96px,
+        rgba(0,0,0,.46) 152px,
+        rgba(0,0,0,.74) 212px,
+        rgba(0,0,0,.92) 268px,
+        #000 330px,
+        #000 calc(100% - 340px),
+        rgba(0,0,0,.9) calc(100% - 276px),
+        rgba(0,0,0,.7) calc(100% - 212px),
+        rgba(0,0,0,.44) calc(100% - 150px),
+        rgba(0,0,0,.2) calc(100% - 92px),
+        rgba(0,0,0,.05) calc(100% - 40px),
+        transparent 100%);
+      mask-image: linear-gradient(to bottom,
+        transparent 0,
+        rgba(0,0,0,.06) 48px,
+        rgba(0,0,0,.20) 96px,
+        rgba(0,0,0,.46) 152px,
+        rgba(0,0,0,.74) 212px,
+        rgba(0,0,0,.92) 268px,
+        #000 330px,
+        #000 calc(100% - 340px),
+        rgba(0,0,0,.9) calc(100% - 276px),
+        rgba(0,0,0,.7) calc(100% - 212px),
+        rgba(0,0,0,.44) calc(100% - 150px),
+        rgba(0,0,0,.2) calc(100% - 92px),
+        rgba(0,0,0,.05) calc(100% - 40px),
+        transparent 100%);
+      transition: opacity 0.45s ease;
+    }
+    .pgx-wash-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 900ms ease-out;
+    }
+    .pgx-wash-layer.is-on { opacity: 1; }
+
+    .pgx-title {
+      max-width: 40rem;
+      margin: 0;
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      text-align: center;
+      text-wrap: balance;
+      color: var(--text);
+    }
+    .pgx-desc { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); text-align: center; }
+
+    .pgx-stage {
+      position: relative;
+      width: 100%;
+      max-width: 100rem;
+      height: 19rem;
+      margin-top: 48px;
+      perspective: 1700px;
+      transform-style: preserve-3d;
+    }
+
+    .pgx-slot {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      display: flex;
+      align-items: center;
+      height: 100%;
+      width: min(35rem, 82vw);
+      margin-left: calc(-1 * min(17.5rem, 41vw));
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .pgx-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      background: #fff;
+      box-shadow: 0 22px 55px -18px rgba(0, 0, 0, 0.28);
+      outline: none;
+      pointer-events: auto;
+      user-select: none;
+      transition: border-color 0.5s, box-shadow 0.5s;
+    }
+    .pgx-card img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+    .pgx-card.is-active {
+      border-color: oklch(0.62 0.15 var(--h) / 0.5);
+      box-shadow:
+        0 24px 60px -12px oklch(0.45 0.12 var(--h) / 0.45),
+        0 0 0 1px oklch(0.62 0.15 var(--h) / 0.18);
+    }
+    .pgx-card:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent); }
+
+    .pgx-pill {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: oklch(0.93 0.07 var(--h));
+      color: #1a1a1a;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.35s, transform 0.35s, background-color 0.3s, color 0.3s;
+    }
+    .pgx-slot.is-active .pgx-pill { opacity: 1; transform: none; }
+    .pgx-card:hover .pgx-pill,
+    .pgx-card:focus-visible .pgx-pill { background: #1a1a1a; color: #fff; transform: translateY(-2px); }
+    .pgx-pill svg { width: 11px; height: 11px; }
+
+    .pgx-controls {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      width: min(100%, 460px);
+      margin-top: 40px;
+    }
+    .pgx-nav { grid-column: 2; display: flex; align-items: center; gap: 16px; }
+    .pgx-extra { grid-column: 3; display: flex; align-items: center; gap: 14px; padding-left: 14px; }
+
+    .pgx-btn {
+      display: grid;
+      flex-shrink: 0;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, transform 0.15s;
+    }
+    .pgx-btn:hover { background: #f5f5f7; }
+    .pgx-btn:active { transform: scale(0.9); }
+    .pgx-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .pgx-btn svg { width: 16px; height: 16px; }
+
+    .pgx-count {
+      width: 64px;
+      margin: 0;
+      text-align: center;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+    .pgx-div { width: 1px; height: 24px; background: var(--border); }
+    .pgx-pause { width: 36px; height: 36px; border-color: transparent; color: var(--muted); }
+    .pgx-pause:hover { color: var(--text); }
+
+    .pgx-caption {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-height: 60px;
+      margin-top: 32px;
+      text-align: center;
+    }
+    .pgx-cap-title { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+    .pgx-cap-sub { margin: 0; font-size: 12px; color: var(--muted); }
+
+    @media (min-width: 640px) {
+      .pgx-stage { height: 29rem; }
+    }
+    @media (max-width: 640px) {
+      .pgx { padding: 64px 16px 56px; }
+      .pgx-title { font-size: 30px; }
+      .pgx-stage { margin-top: 32px; }
+      .pgx-controls { width: 100%; margin-top: 32px; }
+      .pgx-extra { gap: 8px; padding-left: 8px; }
+      .pgx-pill { right: 8px; bottom: 8px; padding: 5px 8px; font-size: 10px; }
+      .pgx-pill svg { width: 9px; height: 9px; }
+      .pgx-caption { margin-top: 24px; }
     }
 
     /* ============================================
@@ -1003,7 +1156,9 @@ body.tech-on #techbg { opacity: 1; }
 }
 .tb-t svg { width: 100%; height: 100%; display: block; fill: currentColor; }
 
-/* the page has to let the field through */
+/* the page has to let the field through. The carousel band stays white —
+   the sticker field itself fades out before it reaches the section (see
+   syncFieldMask in the tech-field script) so there is no hard edge. */
 body.tech-on .projects,
 body.tech-on .marquee-section { background: transparent; }
 
@@ -1032,18 +1187,6 @@ body.tech-on .marquee-item:hover { background: #fff; }
 </head>
 <body>
 <div id="techbg" aria-hidden="true"><div class="tb-wash"></div><div class="tb-layer"></div></div>
-
-  <!-- ============================================
-       CIR-TABS NAVIGATION
-       ============================================ -->
-  <nav class="cir-tabs" aria-label="Main navigation">
-    <input type="radio" name="nav" id="nav-home" checked>
-    <label for="nav-home">Himath</label>
-    <input type="radio" name="nav" id="nav-work">
-    <label for="nav-work">Work</label>
-    <input type="radio" name="nav" id="nav-contact">
-    <label for="nav-contact">Get in touch</label>
-  </nav>
 
   <!-- ============================================
        HERO
@@ -1076,233 +1219,148 @@ body.tech-on .marquee-item:hover { background: #fff; }
 
 
   <!-- ============================================
-       PROJECTS — PRODUCT SHOWCASE
+       PROJECTS — PERSPECTIVE CAROUSEL
        ============================================ -->
-  <section class="projects" id="work" aria-label="Selected Work">
-      <div class="projects-header fi">
-        <h2 class="section-label">Selected Work</h2>
-        <p class="section-desc">Projects I've built.</p>
+  <section class="pgx" id="work" aria-roledescription="carousel" aria-label="Selected Work" tabindex="0">
+    <div class="pgx-wash" aria-hidden="true"></div>
+
+    <h2 class="pgx-title">Projects I've built.</h2>
+    <p class="pgx-desc">Click any card to open it, or use the arrow keys to browse.</p>
+
+    <noscript><style>
+      /* No JS: no strip, no autoplay. Show the first card centred and hide the
+         controls that would do nothing. */
+      .pgx-slot + .pgx-slot { display: none; }
+      .pgx-controls, .pgx-caption { display: none; }
+    </style></noscript>
+
+    <div class="pgx-stage">
+        <div class="pgx-slot" data-title="MacTop" data-sub="GNOME extension · Linux">
+          <a class="pgx-card" style="--h:215" href="https://github.com/Himath-Rajapaksha/MacTop" target="_blank" rel="noopener" aria-label="MacTop, GNOME extension · Linux" tabindex="-1" draggable="false">
+            <img src="assets/MacTop.png" alt="" loading="lazy" draggable="false">
+            <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+        <div class="pgx-slot" data-title="Huddl" data-sub="HealthTech platform">
+          <a class="pgx-card" style="--h:170" href="https://github.com/Himath-Rajapaksha/Huddl" target="_blank" rel="noopener" aria-label="Huddl, HealthTech platform" tabindex="-1" draggable="false">
+            <img src="assets/Huddl.png" alt="" loading="lazy" draggable="false">
+            <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+        <div class="pgx-slot" data-title="AFO" data-sub="Advanced file organizer">
+          <a class="pgx-card" style="--h:205" href="https://github.com/Himath-Rajapaksha/AFO" target="_blank" rel="noopener" aria-label="AFO, Advanced file organizer" tabindex="-1" draggable="false">
+            <img src="assets/AFO.png" alt="" loading="lazy" draggable="false">
+            <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+        <div class="pgx-slot" data-title="Cap" data-sub="Wi-Fi data usage capper">
+          <a class="pgx-card" style="--h:265" href="https://github.com/Himath-Rajapaksha/Cap" target="_blank" rel="noopener" aria-label="Cap, Wi-Fi data usage capper" tabindex="-1" draggable="false">
+            <img src="assets/Cap.png" alt="" loading="lazy" draggable="false">
+            <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+        <div class="pgx-slot" data-title="KickBlast" data-sub="C# desktop management system">
+          <a class="pgx-card" style="--h:25" href="https://github.com/Himath-Rajapaksha/KickBlastFeeCalc" target="_blank" rel="noopener" aria-label="KickBlast, C# desktop management system" tabindex="-1" draggable="false">
+            <img src="assets/kickblast.png" alt="" loading="lazy" draggable="false">
+            <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+        <div class="pgx-slot" data-title="Smart CRM" data-sub="AI-powered SaaS platform">
+          <a class="pgx-card" style="--h:225" href="https://himath.work/#contact" target="_blank" rel="noopener" aria-label="Smart CRM, AI-powered SaaS platform" tabindex="-1" draggable="false">
+            <img src="assets/smartcrm.png" alt="" loading="lazy" draggable="false">
+            <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+        <div class="pgx-slot" data-title="SADL" data-sub="eBPF kernel telemetry">
+          <a class="pgx-card" style="--h:15" href="https://himath.work/#contact" target="_blank" rel="noopener" aria-label="SADL, eBPF kernel telemetry" tabindex="-1" draggable="false">
+            <img src="assets/sadl.png" alt="" loading="lazy" draggable="false">
+            <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+        <div class="pgx-slot" data-title="DevPad" data-sub="25 in-browser developer utilities">
+          <a class="pgx-card" style="--h:190" href="https://devpad-lyart.vercel.app" target="_blank" rel="noopener" aria-label="DevPad, 25 in-browser developer utilities" tabindex="-1" draggable="false">
+            <img src="assets/devpad.png" alt="" loading="lazy" draggable="false">
+            <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+        <div class="pgx-slot" data-title="Whitespace" data-sub="Minimal reading platform">
+          <a class="pgx-card" style="--h:80" href="https://whitespace-ashy.vercel.app" target="_blank" rel="noopener" aria-label="Whitespace, Minimal reading platform" tabindex="-1" draggable="false">
+            <img src="assets/whitespace.png" alt="" loading="lazy" draggable="false">
+            <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+        <div class="pgx-slot" data-title="ShipNotes" data-sub="AI changelog generator">
+          <a class="pgx-card" style="--h:145" href="https://shipnotes-taupe.vercel.app" target="_blank" rel="noopener" aria-label="ShipNotes, AI changelog generator" tabindex="-1" draggable="false">
+            <img src="assets/shipnotes.png" alt="" loading="lazy" draggable="false">
+            <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+        <div class="pgx-slot" data-title="founder-skill" data-sub="Six documents before any code">
+          <a class="pgx-card" style="--h:40" href="https://github.com/Himath-Rajapaksha/founder-skill" target="_blank" rel="noopener" aria-label="founder-skill, Six documents before any code" tabindex="-1" draggable="false">
+            <img src="assets/founder-skill.png" alt="" loading="lazy" draggable="false">
+            <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+        <div class="pgx-slot" data-title="bytesmith" data-sub="Forensic design audit">
+          <a class="pgx-card" style="--h:335" href="https://github.com/Himath-Rajapaksha/bytesmith" target="_blank" rel="noopener" aria-label="bytesmith, Forensic design audit" tabindex="-1" draggable="false">
+            <img src="assets/bytesmith.png" alt="" loading="lazy" draggable="false">
+            <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+        <div class="pgx-slot" data-title="j0bhunter" data-sub="Stateful job-hunt agent skill">
+          <a class="pgx-card" style="--h:100" href="https://github.com/Himath-Rajapaksha/j0bhunter" target="_blank" rel="noopener" aria-label="j0bhunter, Stateful job-hunt agent skill" tabindex="-1" draggable="false">
+            <img src="assets/j0bhunter.png" alt="" loading="lazy" draggable="false">
+            <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+        <div class="pgx-slot" data-title="Goblin's Grimoire" data-sub="Pentest field manual · 118 tools">
+          <a class="pgx-card" style="--h:130" href="https://github.com/Himath-Rajapaksha/goblins-grimoire" target="_blank" rel="noopener" aria-label="Goblin's Grimoire, Pentest field manual · 118 tools" tabindex="-1" draggable="false">
+            <img src="assets/goblins-grimoire.png" alt="" loading="lazy" draggable="false">
+            <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+        <div class="pgx-slot" data-title="Passy" data-sub="Local-first password generator">
+          <a class="pgx-card" style="--h:300" href="https://passy-nine.vercel.app" target="_blank" rel="noopener" aria-label="Passy, Local-first password generator" tabindex="-1" draggable="false">
+            <img src="assets/passy.png" alt="" loading="lazy" draggable="false">
+            <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+        <div class="pgx-slot" data-title="ShadeShift" data-sub="GNOME wallpaper theme cross-fade">
+          <a class="pgx-card" style="--h:250" href="https://github.com/Himath-Rajapaksha/ShadeShift" target="_blank" rel="noopener" aria-label="ShadeShift, GNOME wallpaper theme cross-fade" tabindex="-1" draggable="false">
+            <img src="assets/shadeshift.png" alt="" loading="lazy" draggable="false">
+            <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+        <div class="pgx-slot" data-title="prompt-vault" data-sub="Seven production-grade prompts">
+          <a class="pgx-card" style="--h:55" href="https://github.com/Himath-Rajapaksha/prompt-vault" target="_blank" rel="noopener" aria-label="prompt-vault, Seven production-grade prompts" tabindex="-1" draggable="false">
+            <img src="assets/prompt-vault.png" alt="" loading="lazy" draggable="false">
+            <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+        <div class="pgx-slot" data-title="3y3" data-sub="Private project">
+          <a class="pgx-card" style="--h:0" href="https://himath.work/#contact" target="_blank" rel="noopener" aria-label="3y3, Private project" tabindex="-1" draggable="false">
+            <img src="assets/3y3.png" alt="" loading="lazy" draggable="false">
+            <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+    </div>
+
+    <div class="pgx-controls">
+      <div class="pgx-nav">
+        <button type="button" class="pgx-btn pgx-prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <p class="pgx-count" aria-live="off">1 / 18</p>
+        <button type="button" class="pgx-btn pgx-next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
-
-      <div class="projects-grid">
-
-        <a style="--img:url('assets/MacTop.png')" href="https://github.com/Himath-Rajapaksha/MacTop" target="_blank" rel="noopener" class="project-card fi">
-          <img src="assets/MacTop.png" alt="MacTop — GNOME Extension" loading="lazy">
-          <span class="pc-glass" aria-hidden="true">
-            <span class="pc-frost"></span>
-            <span class="pc-body">
-              <span class="pc-title">MacTop</span>
-              <span class="pc-meta">GNOME extension · Linux</span>
-              <span class="pc-cta">github.com/Himath-Rajapaksha/MacTop<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </span>
-        </a>
-
-        <a style="--img:url('assets/Huddl.png')" href="https://github.com/Himath-Rajapaksha/Huddl" target="_blank" rel="noopener" class="project-card fi fi-d1">
-          <img src="assets/Huddl.png" alt="Huddl — HealthTech Platform" loading="lazy">
-          <span class="pc-glass" aria-hidden="true">
-            <span class="pc-frost"></span>
-            <span class="pc-body">
-              <span class="pc-title">Huddl</span>
-              <span class="pc-meta">HealthTech platform</span>
-              <span class="pc-cta">github.com/Himath-Rajapaksha/Huddl<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </span>
-        </a>
-
-        <a style="--img:url('assets/AFO.png')" href="https://github.com/Himath-Rajapaksha/AFO" target="_blank" rel="noopener" class="project-card fi fi-d1">
-          <img src="assets/AFO.png" alt="AFO — Advanced File Organizer" loading="lazy">
-          <span class="pc-glass" aria-hidden="true">
-            <span class="pc-frost"></span>
-            <span class="pc-body">
-              <span class="pc-title">AFO</span>
-              <span class="pc-meta">Advanced file organizer</span>
-              <span class="pc-cta">github.com/Himath-Rajapaksha/AFO<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </span>
-        </a>
-
-        <a style="--img:url('assets/Cap.png')" href="https://github.com/Himath-Rajapaksha/Cap" target="_blank" rel="noopener" class="project-card fi fi-d2">
-          <img src="assets/Cap.png" alt="Cap — Wi-Fi Data Usage Capper" loading="lazy">
-          <span class="pc-glass" aria-hidden="true">
-            <span class="pc-frost"></span>
-            <span class="pc-body">
-              <span class="pc-title">Cap</span>
-              <span class="pc-meta">Wi-Fi data usage capper</span>
-              <span class="pc-cta">github.com/Himath-Rajapaksha/Cap<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </span>
-        </a>
-
-        <a style="--img:url('assets/kickblast.png')" href="https://github.com/Himath-Rajapaksha/KickBlastFeeCalc" target="_blank" rel="noopener" class="project-card fi fi-d2">
-          <img src="assets/kickblast.png" alt="KickBlast — C# Desktop Management System" loading="lazy">
-          <span class="pc-glass" aria-hidden="true">
-            <span class="pc-frost"></span>
-            <span class="pc-body">
-              <span class="pc-title">KickBlast</span>
-              <span class="pc-meta">C# desktop management system</span>
-              <span class="pc-cta">github.com/Himath-Rajapaksha/KickBlastFeeCalc<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </span>
-        </a>
-
-        <a style="--img:url('assets/smartcrm.png')" href="#contact" class="project-card fi fi-d3">
-          <img src="assets/smartcrm.png" alt="Smart CRM — AI-Powered SaaS Platform" loading="lazy">
-          <span class="pc-glass" aria-hidden="true">
-            <span class="pc-frost"></span>
-            <span class="pc-body">
-              <span class="pc-title">Smart CRM</span>
-              <span class="pc-meta">AI-powered SaaS platform</span>
-              <span class="pc-cta">Get in touch<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </span>
-        </a>
-
-        <a style="--img:url('assets/sadl.png')" href="#contact" class="project-card fi fi-d3">
-          <img src="assets/sadl.png" alt="SADL — eBPF Kernel Telemetry for Supply-Chain Defense" loading="lazy">
-          <span class="pc-glass" aria-hidden="true">
-            <span class="pc-frost"></span>
-            <span class="pc-body">
-              <span class="pc-title">SADL</span>
-              <span class="pc-meta">eBPF kernel telemetry</span>
-              <span class="pc-cta">Get in touch<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </span>
-        </a>
-
-        <a style="--img:url('assets/devpad.png')" href="https://devpad-lyart.vercel.app" target="_blank" rel="noopener" class="project-card fi fi-d4">
-          <img src="assets/devpad.png" alt="DevPad — 25 In-Browser Developer Utilities" loading="lazy">
-          <span class="pc-glass" aria-hidden="true">
-            <span class="pc-frost"></span>
-            <span class="pc-body">
-              <span class="pc-title">DevPad</span>
-              <span class="pc-meta">25 in-browser developer utilities</span>
-              <span class="pc-cta">devpad-lyart.vercel.app<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </span>
-        </a>
-
-        <a style="--img:url('assets/whitespace.png')" href="https://whitespace-ashy.vercel.app" target="_blank" rel="noopener" class="project-card fi fi-d5">
-          <img src="assets/whitespace.png" alt="Whitespace — Minimal Reading Platform" loading="lazy">
-          <span class="pc-glass" aria-hidden="true">
-            <span class="pc-frost"></span>
-            <span class="pc-body">
-              <span class="pc-title">Whitespace</span>
-              <span class="pc-meta">Minimal reading platform</span>
-              <span class="pc-cta">whitespace-ashy.vercel.app<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </span>
-        </a>
-
-        <a style="--img:url('assets/shipnotes.png')" href="https://shipnotes-taupe.vercel.app" target="_blank" rel="noopener" class="project-card fi fi-d5">
-          <img src="assets/shipnotes.png" alt="ShipNotes — AI Changelog Generator" loading="lazy">
-          <span class="pc-glass" aria-hidden="true">
-            <span class="pc-frost"></span>
-            <span class="pc-body">
-              <span class="pc-title">ShipNotes</span>
-              <span class="pc-meta">AI changelog generator</span>
-              <span class="pc-cta">shipnotes-taupe.vercel.app<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </span>
-        </a>
-
-        <a style="--img:url('assets/founder-skill.png')" href="https://github.com/Himath-Rajapaksha/founder-skill" target="_blank" rel="noopener" class="project-card fi fi-d5">
-          <img src="assets/founder-skill.png" alt="founder-skill — Six Documents Before Any Code" loading="lazy">
-          <span class="pc-glass" aria-hidden="true">
-            <span class="pc-frost"></span>
-            <span class="pc-body">
-              <span class="pc-title">founder-skill</span>
-              <span class="pc-meta">Six documents before any code</span>
-              <span class="pc-cta">github.com/Himath-Rajapaksha/founder-skill<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </span>
-        </a>
-
-        <a style="--img:url('assets/bytesmith.png')" href="https://github.com/Himath-Rajapaksha/bytesmith" target="_blank" rel="noopener" class="project-card fi fi-d5">
-          <img src="assets/bytesmith.png" alt="bytesmith — Forensic Design Audit for AI-Built Pages" loading="lazy">
-          <span class="pc-glass" aria-hidden="true">
-            <span class="pc-frost"></span>
-            <span class="pc-body">
-              <span class="pc-title">bytesmith</span>
-              <span class="pc-meta">Forensic design audit</span>
-              <span class="pc-cta">github.com/Himath-Rajapaksha/bytesmith<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </span>
-        </a>
-
-        <a style="--img:url('assets/j0bhunter.png')" href="https://github.com/Himath-Rajapaksha/j0bhunter" target="_blank" rel="noopener" class="project-card fi fi-d5">
-          <img src="assets/j0bhunter.png" alt="j0bhunter — Stateful Job-Hunt Agent Skill" loading="lazy">
-          <span class="pc-glass" aria-hidden="true">
-            <span class="pc-frost"></span>
-            <span class="pc-body">
-              <span class="pc-title">j0bhunter</span>
-              <span class="pc-meta">Stateful job-hunt agent skill</span>
-              <span class="pc-cta">github.com/Himath-Rajapaksha/j0bhunter<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </span>
-        </a>
-
-        <a style="--img:url('assets/goblins-grimoire.png')" href="https://github.com/Himath-Rajapaksha/goblins-grimoire" target="_blank" rel="noopener" class="project-card fi fi-d5">
-          <img src="assets/goblins-grimoire.png" alt="Goblin's Grimoire — Pentest and Bug-Bounty Field Manual" loading="lazy">
-          <span class="pc-glass" aria-hidden="true">
-            <span class="pc-frost"></span>
-            <span class="pc-body">
-              <span class="pc-title">Goblin's Grimoire</span>
-              <span class="pc-meta">Pentest field manual · 118 tools</span>
-              <span class="pc-cta">github.com/Himath-Rajapaksha/goblins-grimoire<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </span>
-        </a>
-
-        <a style="--img:url('assets/passy.png')" href="https://passy-nine.vercel.app" target="_blank" rel="noopener" class="project-card fi fi-d5">
-          <img src="assets/passy.png" alt="Passy — Mnemonic Password Generator" loading="lazy">
-          <span class="pc-glass" aria-hidden="true">
-            <span class="pc-frost"></span>
-            <span class="pc-body">
-              <span class="pc-title">Passy</span>
-              <span class="pc-meta">Local-first password generator</span>
-              <span class="pc-cta">passy-nine.vercel.app<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </span>
-        </a>
-
-        <a style="--img:url('assets/shadeshift.png')" href="https://github.com/Himath-Rajapaksha/ShadeShift" target="_blank" rel="noopener" class="project-card fi fi-d5">
-          <img src="assets/shadeshift.png" alt="ShadeShift — GNOME Shell Light/Dark Wallpaper Extension" loading="lazy">
-          <span class="pc-glass" aria-hidden="true">
-            <span class="pc-frost"></span>
-            <span class="pc-body">
-              <span class="pc-title">ShadeShift</span>
-              <span class="pc-meta">GNOME wallpaper theme cross-fade</span>
-              <span class="pc-cta">github.com/Himath-Rajapaksha/ShadeShift<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </span>
-        </a>
-
-        <a style="--img:url('assets/prompt-vault.png')" href="https://github.com/Himath-Rajapaksha/prompt-vault" target="_blank" rel="noopener" class="project-card full fi fi-d5">
-          <img src="assets/prompt-vault.png" alt="prompt-vault — Seven Production-Grade System Prompts" loading="lazy">
-          <span class="pc-glass" aria-hidden="true">
-            <span class="pc-frost"></span>
-            <span class="pc-body">
-              <span class="pc-title">prompt-vault</span>
-              <span class="pc-meta">Seven production-grade prompts</span>
-              <span class="pc-cta">github.com/Himath-Rajapaksha/prompt-vault<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </span>
-        </a>
-
-        <a style="--img:url('assets/3y3.png')" href="#contact" class="project-card full fi fi-d5">
-          <img src="assets/3y3.png" alt="3y3 — Private Project" loading="lazy">
-          <span class="pc-glass" aria-hidden="true">
-            <span class="pc-frost"></span>
-            <span class="pc-body">
-              <span class="pc-title">3y3</span>
-              <span class="pc-meta">Private project</span>
-              <span class="pc-cta">Get in touch<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </span>
-        </a>
-
+      <div class="pgx-extra">
+        <span class="pgx-div" aria-hidden="true"></span>
+        <button type="button" class="pgx-btn pgx-pause" aria-label="Pause automatic rotation" aria-pressed="false" title="Pause automatic rotation"><svg class="pgx-ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.1"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.1"/></svg><svg class="pgx-ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M8.5 5.6v12.8l10.4-6.4z"/></svg></button>
       </div>
+    </div>
+
+    <div class="pgx-caption">
+      <p class="pgx-cap-title"></p>
+      <p class="pgx-cap-sub"></p>
+    </div>
   </section>
 
   <!-- ============================================
@@ -1388,50 +1446,7 @@ body.tech-on .marquee-item:hover { background: #fff; }
        SCRIPTS
        ============================================ -->
   <script>
-    // Nav: scroll-spy + smooth scroll
-    (function() {
-      var map = [
-        { section: 'hero', radio: 'nav-home' },
-        { section: 'work', radio: 'nav-work' },
-        { section: 'contact', radio: 'nav-contact' }
-      ];
-      var radios = map.map(function(m) { return document.getElementById(m.radio); });
-      var labels = document.querySelectorAll('.cir-tabs label');
-      var scrolling = false;
-
-      function update() {
-        if (scrolling) return;
-        var scrollY = window.scrollY + window.innerHeight / 3;
-        var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        var idx = 0;
-        // If scrolled near bottom, force last section active
-        if (window.scrollY >= maxScroll - 100) {
-          idx = map.length - 1;
-        } else {
-          for (var i = 0; i < map.length; i++) {
-            var el = document.getElementById(map[i].section);
-            if (el && el.offsetTop <= scrollY) idx = i;
-          }
-        }
-        if (radios[idx]) radios[idx].checked = true;
-      }
-
-      labels.forEach(function(label, i) {
-        label.addEventListener('click', function(e) {
-          e.preventDefault();
-          if (radios[i]) radios[i].checked = true;
-          scrolling = true;
-          var el = document.getElementById(map[i].section);
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-          setTimeout(function() { scrolling = false; }, 800);
-        });
-      });
-
-      window.addEventListener('scroll', update, { passive: true });
-      update();
-    })();
-
-    // Hero title rotator — character scramble (Space Grotesk), zero layout shift
+    // Hero title rotator — character scramble, zero layout shift
     (function() {
       var wrap = document.querySelector('.flip-wrap');
       if (!wrap) return;
@@ -1734,7 +1749,7 @@ body.tech-on .marquee-item:hover { background: #fff; }
 },
 "C#": {
 "c": "#512BD4",
-"i": "<text x=\"12\" y=\"17.4\" text-anchor=\"middle\" font-family=\"Inter, system-ui, sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"currentColor\">C#</text>"
+"i": "<text x=\"12\" y=\"17.4\" text-anchor=\"middle\" font-family=\"Neue Haas Grotesk Display, Inter, system-ui, sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"currentColor\">C#</text>"
 },
 "PostgreSQL": {
 "c": "#4169E1",
@@ -1784,6 +1799,35 @@ body.tech-on .marquee-item:hover { background: #fff; }
   var bg = document.getElementById('techbg');
   var wash = bg.querySelector('.tb-wash');
   var layer = bg.querySelector('.tb-layer');
+  var work = document.getElementById('work');
+  var FIELD_FADE = 190;   // px the stickers take to dissolve at the carousel edge
+  var CENTRE_CLEAN = 'radial-gradient(ellipse 44% 56% at 50% 52%, transparent 68%, rgba(0,0,0,.55) 82%, #000 94%)';
+
+  /* The wallpaper is a fixed layer but the carousel moves with the page, so
+     the fade has to be re-aimed on scroll. The field dissolves out over
+     FIELD_FADE px before the carousel starts and back in over FIELD_FADE px
+     after it ends — a hard boundary, but rendered as a gradient, and it is the
+     logos that fade, not a white block painted over them. */
+  function syncFieldMask() {
+    if (!active || !work) return;
+    var r = work.getBoundingClientRect();
+    var vh = window.innerHeight;
+    if (r.bottom < -FIELD_FADE || r.top > vh + FIELD_FADE) {
+      bg.style.maskImage = CENTRE_CLEAN;
+      bg.style.webkitMaskImage = CENTRE_CLEAN;
+      return;
+    }
+    var a = Math.round(r.top - FIELD_FADE);
+    var b = Math.round(r.top);
+    var c = Math.round(r.bottom);
+    var d = Math.round(r.bottom + FIELD_FADE);
+    var m = 'linear-gradient(to bottom, #000 0, #000 ' + a + 'px, transparent ' + b +
+      'px, transparent ' + c + 'px, #000 ' + d + 'px, #000 100%), ' + CENTRE_CLEAN;
+    bg.style.maskImage = m;
+    bg.style.webkitMaskImage = m;
+    bg.style.maskComposite = 'intersect';
+    bg.style.webkitMaskComposite = 'source-in';
+  }
   var items = Array.prototype.slice.call(document.querySelectorAll('.marquee-item'));
   var portrait = document.querySelector('.hero-portrait');
   var active = null;
@@ -1844,6 +1888,7 @@ body.tech-on .marquee-item:hover { background: #fff; }
       }
       layer.replaceChildren(frag);
       carvePortrait();
+      syncFieldMask();
       layer.style.opacity = '';
     }, 140);
   }
@@ -1859,6 +1904,7 @@ body.tech-on .marquee-item:hover { background: #fff; }
     if (active !== name) { active = name; paint(name); }
     document.body.classList.add('tech-on');
     mark(name);
+    syncFieldMask();
   }
 
   function deactivate(force) {
@@ -1869,6 +1915,8 @@ body.tech-on .marquee-item:hover { background: #fff; }
     layer.replaceChildren();
     layer.style.maskImage = 'none';
     layer.style.webkitMaskImage = 'none';
+    bg.style.maskImage = '';
+    bg.style.webkitMaskImage = '';
     mark(null);
   }
 
@@ -1888,11 +1936,11 @@ body.tech-on .marquee-item:hover { background: #fff; }
     if (e.key === 'Escape' && pinned) { pinned = false; deactivate(true); }
   });
 
-  window.addEventListener('resize', function () { if (active) paint(active); });
+  window.addEventListener('resize', function () { if (active) { paint(active); syncFieldMask(); } });
   window.addEventListener('scroll', function () {
     if (!active || scrollQueued) return;
     scrollQueued = true;
-    requestAnimationFrame(function () { scrollQueued = false; carvePortrait(); });
+    requestAnimationFrame(function () { scrollQueued = false; carvePortrait(); syncFieldMask(); });
   }, { passive: true });
 
   window.__tech = {
@@ -1904,5 +1952,226 @@ body.tech-on .marquee-item:hover { background: #fff; }
 })();
 
 </script>
+<script>
+/* ============================================================
+   Selected Work — perspective carousel
+   Vanilla port of the preview component: rAF lerp, 3D strip,
+   per-project wash, autoplay, and geometric click resolution
+   (the compositor can lose the hit test on transformed cards).
+   ============================================================ */
+(function () {
+  var section = document.getElementById('work');
+  if (!section || !section.classList.contains('pgx')) return;
+
+  var stage    = section.querySelector('.pgx-stage');
+  var slots    = Array.prototype.slice.call(section.querySelectorAll('.pgx-slot'));
+  var cards    = slots.map(function (s) { return s.querySelector('.pgx-card'); });
+  var washHost = section.querySelector('.pgx-wash');
+  var countEl  = section.querySelector('.pgx-count');
+  var caption  = section.querySelector('.pgx-caption');
+  var capTitle = section.querySelector('.pgx-cap-title');
+  var capSub   = section.querySelector('.pgx-cap-sub');
+  var pauseBtn = section.querySelector('.pgx-pause');
+  var pauseIcon = pauseBtn.querySelector('.pgx-ic-pause');
+  var playIcon  = pauseBtn.querySelector('.pgx-ic-play');
+  var extra     = section.querySelector('.pgx-extra');
+  var count     = slots.length;
+  if (!count) return;
+
+  var AUTOPLAY_MS = 3400;
+  var ZOOM = 0.08;
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduce = mq.matches;
+
+  var active = Math.floor(count / 2);
+  var pos = active;      // animated (unwrapped) position
+  var target = active;   // requested position
+  var paused = false;    // keyboard focus inside the section
+  var stopped = false;   // explicit pause button
+  var inView = true;
+
+  function hueAt(i) {
+    return (cards[i].style.getPropertyValue('--h') || '0').trim();
+  }
+
+  /* ---- per-project colour field ------------------------------------- */
+  var washLayers = [];
+  slots.forEach(function (slot, i) {
+    var h = hueAt(i);
+    var layer = document.createElement('div');
+    layer.className = 'pgx-wash-layer';
+    layer.style.backgroundImage =
+      'radial-gradient(118% 96% at 50% 58%, oklch(0.945 0.058 ' + h + ') 0%, oklch(0.963 0.042 ' + h + ') 44%, oklch(0.982 0.022 ' + h + ') 72%, transparent 94%),' +
+      'radial-gradient(80% 60% at 10% 16%, oklch(0.972 0.026 ' + h + ') 0%, transparent 70%)';
+    washHost.insertBefore(layer, washHost.firstChild);
+    washLayers.push(layer);
+  });
+
+  /* ---- state sync --------------------------------------------------- */
+  function syncLive() {
+    var live = (paused || stopped) ? 'polite' : 'off';
+    countEl.setAttribute('aria-live', live);
+    caption.setAttribute('aria-live', live);
+  }
+
+  function ringDelta(from, to) {
+    var d = ((to - from) % count + count) % count;
+    if (d > count / 2) d -= count;
+    return d;
+  }
+
+  function apply(i) {
+    var from = ((target % count) + count) % count;
+    target += ringDelta(from, i);
+    active = i;
+
+    for (var k = 0; k < count; k++) {
+      var on = k === i;
+      slots[k].classList.toggle('is-active', on);
+      washLayers[k].classList.toggle('is-on', on);
+      if (on) cards[k].setAttribute('aria-current', 'true');
+      else cards[k].removeAttribute('aria-current');
+      cards[k].tabIndex = on ? 0 : -1;
+    }
+
+    countEl.textContent = (i + 1) + ' / ' + count;
+    capTitle.textContent = slots[i].dataset.title;
+    capSub.textContent = slots[i].dataset.sub;
+  }
+
+  /* ---- animation loop ----------------------------------------------- */
+  function frame() {
+    pos += (target - pos) * (reduce ? 1 : 0.1);
+    var w = Math.min(560, (stage.clientWidth || 800) * 0.46);
+    for (var i = 0; i < count; i++) {
+      var raw = i - pos;
+      var d = raw - count * Math.round(raw / count);
+      var a = Math.min(Math.abs(d), 3);
+      var scale = Math.abs(d) <= 1 ? 1 + ZOOM - ZOOM * Math.abs(d) : 1 - 0.04 - 0.04 * (a - 1);
+      var el = slots[i];
+      el.style.transform =
+        'translate3d(' + (d * w * 0.74) + 'px,0,' + (-a * 110) + 'px) rotateY(' +
+        (Math.max(-1, Math.min(1, -d)) * Math.min(a, 1.4) * 38) + 'deg) scale(' + scale + ')';
+      el.style.opacity = String(1 - Math.min(a / 3.4, 0.85));
+      el.style.zIndex = String(100 - Math.round(a * 10));
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  /* ---- click resolution --------------------------------------------- */
+  function faceRect(i) { return cards[i] ? cards[i].getBoundingClientRect() : null; }
+
+  function inside(r, x, y) {
+    return !!r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  }
+
+  function indexAtPoint(x, y) {
+    // The centred card is painted on top, so its box wins outright.
+    if (inside(faceRect(active), x, y)) return active;
+    // Otherwise walk outward from the centre: nearer cards are painted above
+    // farther ones, so the nearest card whose face contains the point is the
+    // one the user can actually see. (Picking the face with the nearest centre
+    // instead can return a card hidden behind a neighbour in the overlap.)
+    var rings = Math.ceil(count / 2);
+    for (var a = 1; a <= rings; a++) {
+      var cands = [(active - a + count) % count, (active + a) % count];
+      var best = -1;
+      var bestD = Infinity;
+      for (var c = 0; c < cands.length; c++) {
+        var r = faceRect(cands[c]);
+        if (!inside(r, x, y)) continue;
+        var d = Math.abs(r.left + r.width / 2 - x);
+        if (d < bestD) { bestD = d; best = cands[c]; }
+      }
+      if (best >= 0) return best;
+    }
+    return -1;
+  }
+
+  stage.addEventListener('click', function (e) {
+    // Keyboard activation (detail 0) is left to the anchor itself.
+    if (e.detail === 0) return;
+    var i = indexAtPoint(e.clientX, e.clientY);
+    if (i < 0 || !cards[i].getAttribute('href')) return;
+
+    var native = -1;
+    for (var k = 0; k < count; k++) {
+      if (cards[k].contains(e.target)) { native = k; break; }
+    }
+    // If the browser did deliver the click to that card's own anchor, it
+    // navigates normally. Otherwise the composited card lost the hit test and
+    // the event surfaced here — forward it to the real link.
+    if (native === i) return;
+    e.preventDefault();
+    cards[i].click();
+  });
+
+  /* ---- navigation --------------------------------------------------- */
+  function step(dir) { apply((active + dir + count) % count); }
+
+  section.querySelector('.pgx-prev').addEventListener('click', function () { step(-1); });
+  section.querySelector('.pgx-next').addEventListener('click', function () { step(1); });
+
+  section.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+
+  /* ---- pause / play ------------------------------------------------- */
+  function setStopped(v) {
+    stopped = v;
+    pauseBtn.setAttribute('aria-pressed', String(v));
+    var label = v ? 'Resume automatic rotation' : 'Pause automatic rotation';
+    pauseBtn.setAttribute('aria-label', label);
+    pauseBtn.title = label;
+    // `hidden` is an HTML attribute; SVG roots ignore it, so set display.
+    pauseIcon.style.display = v ? 'none' : '';
+    playIcon.style.display = v ? '' : 'none';
+    syncLive();
+  }
+  pauseBtn.addEventListener('click', function () { setStopped(!stopped); });
+
+  // Keyboard focus holds the strip; a mouse click does not.
+  section.addEventListener('focusin', function (e) {
+    if (e.target.matches && e.target.matches(':focus-visible')) {
+      paused = true;
+      syncLive();
+    }
+  });
+  section.addEventListener('focusout', function (e) {
+    if (!section.contains(e.relatedTarget)) {
+      paused = false;
+      syncLive();
+    }
+  });
+
+  /* ---- autoplay ----------------------------------------------------- */
+  window.setInterval(function () {
+    if (reduce || paused || stopped || !inView || document.hidden || count < 2) return;
+    step(1);
+  }, AUTOPLAY_MS);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+    }, { threshold: 0.35 }).observe(section);
+  }
+
+  /* ---- reduced motion ----------------------------------------------- */
+  function onReducedMotion() {
+    reduce = mq.matches;
+    if (reduce) pos = target;
+    extra.hidden = reduce;
+  }
+  if (mq.addEventListener) mq.addEventListener('change', onReducedMotion);
+  else if (mq.addListener) mq.addListener(onReducedMotion);
+
+  apply(active);
+  syncLive();
+  onReducedMotion();
+  window.requestAnimationFrame(frame);
+})();
+</script>
+
 </body>
 </html>
