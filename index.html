@@ -415,14 +415,17 @@
       overflow: hidden;
     }
 
+    /* section heading in the page's own type voice (Neue Haas Bold),
+       matching .pgx-title instead of a small uppercase eyebrow */
     .marquee-label {
       text-align: center;
-      font-size: 12px;
+      font-size: clamp(28px, 4.5vw, 44px);
       font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 28px;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin: 0 0 32px;
+      text-wrap: balance;
     }
 
     .marquee-track {
@@ -1266,13 +1269,13 @@ body.tech-on .marquee-item:hover { background: #fff; }
           </a>
         </div>
         <div class="pgx-slot" data-title="Smart CRM" data-sub="AI-powered SaaS platform">
-          <a class="pgx-card" style="--h:225" href="https://himath.work/#contact" target="_blank" rel="noopener" aria-label="Smart CRM, AI-powered SaaS platform" tabindex="-1" draggable="false">
+          <a class="pgx-card" style="--h:225" href="https://himath.work/" target="_blank" rel="noopener" aria-label="Smart CRM, AI-powered SaaS platform" tabindex="-1" draggable="false">
             <img src="assets/smartcrm.png" alt="" loading="lazy" draggable="false">
             <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
         </div>
         <div class="pgx-slot" data-title="SADL" data-sub="eBPF kernel telemetry">
-          <a class="pgx-card" style="--h:15" href="https://himath.work/#contact" target="_blank" rel="noopener" aria-label="SADL, eBPF kernel telemetry" tabindex="-1" draggable="false">
+          <a class="pgx-card" style="--h:15" href="https://himath.work/" target="_blank" rel="noopener" aria-label="SADL, eBPF kernel telemetry" tabindex="-1" draggable="false">
             <img src="assets/sadl.png" alt="" loading="lazy" draggable="false">
             <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
@@ -1338,7 +1341,7 @@ body.tech-on .marquee-item:hover { background: #fff; }
           </a>
         </div>
         <div class="pgx-slot" data-title="3y3" data-sub="Private project">
-          <a class="pgx-card" style="--h:0" href="https://himath.work/#contact" target="_blank" rel="noopener" aria-label="3y3, Private project" tabindex="-1" draggable="false">
+          <a class="pgx-card" style="--h:0" href="https://himath.work/" target="_blank" rel="noopener" aria-label="3y3, Private project" tabindex="-1" draggable="false">
             <img src="assets/3y3.png" alt="" loading="lazy" draggable="false">
             <span class="pgx-pill" aria-hidden="true">Open project<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
@@ -1367,7 +1370,7 @@ body.tech-on .marquee-item:hover { background: #fff; }
        TOOLS &amp; TECHNOLOGIES
        ============================================ -->
   <section class="marquee-section fi" aria-label="Tools and Technologies">
-    <p class="marquee-label">Tools &amp; Technologies</p>
+    <h2 class="marquee-label">Tools &amp; Technologies</h2>
     <div class="marquee-track">
       <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> TypeScript</span>
       <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> React</span>
