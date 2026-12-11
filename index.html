@@ -1000,9 +1000,6 @@
       text-align: center;
       margin-bottom: 0;
     }
-      outline: none;
-      transition: border-color 0.3s ease;
-    }
 
     /* ============================================
        FOOTER
@@ -1164,6 +1161,9 @@ body.tech-on #techbg { opacity: 1; }
    syncFieldMask in the tech-field script) so there is no hard edge. */
 body.tech-on .projects,
 body.tech-on .marquee-section { background: transparent; }
+/* the tools strip lives inside #work here, so that section must let the
+   field through too — fade syncFieldMask keeps the carousel band clean */
+body.tech-on #work { background: transparent; }
 
 /* the doodle's white plate has to merge with whatever is behind it */
 body.tech-on .hero-content { z-index: auto; }
@@ -1186,6 +1186,272 @@ body.tech-on .marquee-item:hover { background: #fff; }
   #techbg, .tb-wash, .tb-t { transition: none; }
 }
 
+</style>
+
+<!-- ============================================================
+     AUTOSCROLL — 3-part section lock
+     Autoscrolls hero → work → contact, pauses on manual input and resumes.
+     ============================================================ -->
+<style id="autoscroll">
+  html { scroll-snap-type: y mandatory; }
+
+  #hero, #work, #contact {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    min-height: 100svh;
+    box-sizing: border-box;
+  }
+
+  /* 01 — hero: one screen, centred */
+  #hero {
+    display: flex;
+    align-items: center;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+  #hero .container { width: 100%; }
+  #hero .headline {
+    font-size: clamp(28px, 6.2svh, 64px);
+    margin-bottom: clamp(10px, 1.6svh, 18px);
+  }
+  #hero .hero-subtitle {
+    max-width: 760px;
+    font-size: clamp(13px, 1.9svh, 17px);
+  }
+  #hero .hero-portrait--doodle { max-width: min(80vw, 50svh); }
+  @media (min-width: 769px) {
+    #hero .hero-portrait--doodle { max-width: min(64vw, 58svh); }
+  }
+
+  /* 02 — work: one screen, carousel centred */
+  #work {
+    justify-content: center;
+    padding-top: clamp(1.5rem, 4svh, 3rem);
+    padding-bottom: clamp(1.25rem, 3svh, 2.5rem);
+  }
+  #work .pgx-title { font-size: clamp(24px, 3.9svh, 44px); }
+  #work .pgx-stage {
+    height: min(29rem, 43svh);
+    margin-top: clamp(16px, 3svh, 32px);
+  }
+  #work .pgx-controls { margin-top: clamp(14px, 2.4svh, 26px); }
+  #work .pgx-caption { margin-top: clamp(10px, 2svh, 22px); }
+
+  /* 03 — contact: one screen, centred */
+  #contact {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding: clamp(2rem, 5svh, 4rem) 0;
+    padding-bottom: clamp(2rem, 5svh, 4rem);
+  }
+
+  /* the copyright line sits at the bottom of the contact screen, inside the
+     snap stop, so it is always visible with the contact content */
+  #contact .footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-top: none;
+    padding: 1.1rem 1.5rem 1.2rem;
+    background: transparent;
+  }
+  #contact .footer-copy { font-size: 0.72rem; letter-spacing: 0.02em; }
+
+  /* the footer is not a snap stop and stays off the loop */
+  .footer { scroll-snap-align: none; }
+
+  /* ---------- fixed autoscroll controls ---------- */
+  .page-hud {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--sans);
+  }
+  .page-toggle {
+    font: inherit;
+    font-size: 11px;
+    letter-spacing: .03em;
+    padding: 7px 13px;
+    border-radius: 20px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .page-toggle[data-playing="true"] {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+
+  .page-dots {
+    position: fixed;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .page-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--muted);
+    background: transparent;
+    cursor: pointer;
+    transition: background .2s, transform .2s, border-color .2s;
+  }
+  .page-dot[aria-current="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.3);
+  }
+
+
+  /* ---------- tools & technologies, inside the work section ---------- */
+  #work .marquee-section {
+    width: 100%;
+    margin-top: 6px;
+    /* bottom padding keeps the hovered chip's ring + drop shadow from being
+       clipped by the section's overflow:hidden */
+    padding: 20px 0 28px;
+    background: transparent;
+    overflow: hidden;
+  }
+  #work .marquee-label {
+    font-size: clamp(18px, 2.8svh, 26px);
+    margin: 0 0 12px;
+  }
+  #work .marquee-item { padding: 8px 20px; font-size: 13px; }
+  #work .marquee-item svg { width: 16px; height: 16px; }
+  #work .pgx-stage { height: min(29rem, 38svh); margin-top: clamp(12px, 2.4svh, 28px); }
+  #work .pgx-controls { margin-top: clamp(10px, 2svh, 22px); }
+  #work .pgx-caption { margin-top: clamp(8px, 1.6svh, 18px); }
+
+  /* ---------- glossy slider contact buttons ----------
+     Cue "Glossy Slider Call Button" ported to plain CSS: black pill,
+     coral slider that expands on hover, dotted arrow swaps for the
+     destination icon while the label fades out. */
+  .contact-cta {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .gsb {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 240px;
+    height: 64px;
+    background: #101010;
+    border: 3px solid #333;
+    border-radius: 999px;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: var(--sans);
+    box-shadow:
+      inset 0 4px 8px rgba(0, 0, 0, 0.80),
+      inset 0 1px 1px rgba(255, 255, 255, 0.15),
+      0 15px 30px rgba(0, 0, 0, 0.25);
+  }
+  .gsb:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .gsb-slider {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: 6px;
+    width: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #F5907E, #E85D4A);
+    border-radius: 999px;
+    z-index: 2;
+    transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow:
+      inset 0 3px 5px rgba(255, 255, 255, 0.60),
+      inset 0 -3px 5px rgba(0, 0, 0, 0.25),
+      0 4px 12px rgba(0, 0, 0, 0.30);
+  }
+  .gsb:hover .gsb-slider,
+  .gsb:focus-visible .gsb-slider { width: calc(100% - 12px); }
+
+  .gsb-arrow {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    color: #111;
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 0.40s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .gsb:hover .gsb-arrow,
+  .gsb:focus-visible .gsb-arrow {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  .gsb-icon {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    color: #111;
+    opacity: 0;
+    transform: translateX(-40px) scale(0.7);
+    transition: opacity 0.45s ease 0.10s, transform 0.60s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .gsb:hover .gsb-icon,
+  .gsb:focus-visible .gsb-icon {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+
+  .gsb-text {
+    position: absolute;
+    left: 104px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+    z-index: 1;
+    transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .gsb:hover .gsb-text,
+  .gsb:focus-visible .gsb-text {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+
+  @media (max-width: 900px) {
+    .contact-cta { gap: 14px; }
+    .gsb { width: 240px; }
+  }
+  @media (max-width: 640px) {
+    .contact-cta { flex-direction: column; align-items: center; }
+    .gsb { width: 100%; max-width: 300px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gsb *, .gsb-slider { transition: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -1364,7 +1630,6 @@ body.tech-on .marquee-item:hover { background: #fff; }
       <p class="pgx-cap-title"></p>
       <p class="pgx-cap-sub"></p>
     </div>
-  </section>
 
   <!-- ============================================
        TOOLS &amp; TECHNOLOGIES
@@ -1418,6 +1683,7 @@ body.tech-on .marquee-item:hover { background: #fff; }
       <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> JavaScript</span>
     </div>
   </section>
+  </section>
 
 
   <!-- ============================================
@@ -1428,36 +1694,61 @@ body.tech-on .marquee-item:hover { background: #fff; }
       <h2 class="contact-heading fi fi-d1">Want to get in touch?<br><em>Drop me a line.</em></h2>
 
       <div class="contact-cta fi fi-d2">
-        <a href="mailto:himath.work@gmail.com" class="btn btn-dark">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          Email Me
+        <a href="mailto:himath.work@gmail.com" class="gsb" aria-label="Email me">
+          <span class="gsb-slider">
+            <svg class="gsb-arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="6" cy="12" r="1.5"/><circle cx="10" cy="12" r="1.5"/><circle cx="14" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>
+              <circle cx="14" cy="8" r="1.5"/><circle cx="10" cy="4" r="1.5"/>
+              <circle cx="14" cy="16" r="1.5"/><circle cx="10" cy="20" r="1.5"/>
+            </svg>
+            <svg class="gsb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          </span>
+          <span class="gsb-text">Email me</span>
         </a>
-        <a href="https://www.linkedin.com/in/himath-rajapaksha/" target="_blank" rel="noopener" class="btn btn-light">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          Connect on LinkedIn
+
+        <a href="https://www.linkedin.com/in/himath-rajapaksha/" target="_blank" rel="noopener" class="gsb" aria-label="Connect on LinkedIn">
+          <span class="gsb-slider">
+            <svg class="gsb-arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="6" cy="12" r="1.5"/><circle cx="10" cy="12" r="1.5"/><circle cx="14" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>
+              <circle cx="14" cy="8" r="1.5"/><circle cx="10" cy="4" r="1.5"/>
+              <circle cx="14" cy="16" r="1.5"/><circle cx="10" cy="20" r="1.5"/>
+            </svg>
+            <svg class="gsb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </span>
+          <span class="gsb-text">LinkedIn</span>
+        </a>
+
+        <a href="https://github.com/Himath-Rajapaksha" target="_blank" rel="noopener" class="gsb" aria-label="Visit GitHub profile">
+          <span class="gsb-slider">
+            <svg class="gsb-arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="6" cy="12" r="1.5"/><circle cx="10" cy="12" r="1.5"/><circle cx="14" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>
+              <circle cx="14" cy="8" r="1.5"/><circle cx="10" cy="4" r="1.5"/>
+              <circle cx="14" cy="16" r="1.5"/><circle cx="10" cy="20" r="1.5"/>
+            </svg>
+            <svg class="gsb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+            </svg>
+          </span>
+          <span class="gsb-text">GitHub</span>
         </a>
       </div>
     </div>
+
+    <footer class="footer">
+      <p class="footer-copy">&copy; Himath Rajapaksha &middot; 2026</p>
+    </footer>
   </section>
   </main>
-
-  <footer class="footer">
-    <p class="footer-copy">&copy; Himath Rajapaksha &middot; 2026</p>
-  </footer>
 
   <!-- ============================================
        SCRIPTS
        ============================================ -->
   <script>
-    // Drop a stale #contact fragment left over from the old card links —
-    // nothing on the page anchors there anymore, so the address bar should
-    // read himath.work, not himath.work/#contact.
-    (function() {
-      if (location.hash === '#contact' && history.replaceState) {
-        history.replaceState(null, '', location.pathname + location.search);
-      }
-    })();
-
     // Hero title rotator — character scramble, zero layout shift
     (function() {
       var wrap = document.querySelector('.flip-wrap');
@@ -1812,14 +2103,15 @@ body.tech-on .marquee-item:hover { background: #fff; }
   var wash = bg.querySelector('.tb-wash');
   var layer = bg.querySelector('.tb-layer');
   var work = document.getElementById('work');
+  var strip = document.querySelector('#work .marquee-section');
   var FIELD_FADE = 190;   // px the stickers take to dissolve at the carousel edge
   var CENTRE_CLEAN = 'radial-gradient(ellipse 44% 56% at 50% 52%, transparent 68%, rgba(0,0,0,.55) 82%, #000 94%)';
 
-  /* The wallpaper is a fixed layer but the carousel moves with the page, so
-     the fade has to be re-aimed on scroll. The field dissolves out over
-     FIELD_FADE px before the carousel starts and back in over FIELD_FADE px
-     after it ends — a hard boundary, but rendered as a gradient, and it is the
-     logos that fade, not a white block painted over them. */
+  /* The wallpaper is a fixed layer but the page moves with the scroll, so the
+     fade has to be re-aimed on scroll. The field dissolves out over FIELD_FADE
+     px before the carousel band starts and comes back in over FIELD_FADE px
+     before the tools strip inside it — a hard boundary rendered as a gradient,
+     so it is the logos that fade, not a white block painted over them. */
   function syncFieldMask() {
     if (!active || !work) return;
     var r = work.getBoundingClientRect();
@@ -1831,8 +2123,11 @@ body.tech-on .marquee-item:hover { background: #fff; }
     }
     var a = Math.round(r.top - FIELD_FADE);
     var b = Math.round(r.top);
-    var c = Math.round(r.bottom);
-    var d = Math.round(r.bottom + FIELD_FADE);
+    /* the tools strip lives inside #work here, so the field has to stay
+       visible behind the chips — only the carousel band above stays clean */
+    var sr = strip ? strip.getBoundingClientRect() : r;
+    var c = Math.max(b, Math.round(sr.top - FIELD_FADE));
+    var d = Math.max(c, Math.round(sr.top));
     var m = 'linear-gradient(to bottom, #000 0, #000 ' + a + 'px, transparent ' + b +
       'px, transparent ' + c + 'px, #000 ' + d + 'px, #000 100%), ' + CENTRE_CLEAN;
     bg.style.maskImage = m;
@@ -2185,5 +2480,112 @@ body.tech-on .marquee-item:hover { background: #fff; }
 })();
 </script>
 
+
+<!-- ===== Autoscroll controls ===== -->
+<div class="page-hud" aria-label="Autoscroll controls">
+    <button class="page-toggle" type="button" data-playing="false" aria-pressed="false">Paused</button>
+</div>
+<nav class="page-dots" aria-label="Sections"></nav>
+
+<script id="autoscroll-js">
+(function () {
+  "use strict";
+
+  var parts = ["hero", "work", "contact"]
+    .map(function (id) { return document.getElementById(id); })
+    .filter(Boolean);
+
+  var dotsWrap = document.querySelector(".page-dots");
+  var toggle = document.querySelector(".page-toggle");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  var DWELL = 5000;            /* ms locked on each part */
+  var IDLE_RESUME = 8000;      /* ms after a manual nudge */
+  var index = 0;
+  var playing = false;
+  var timer = null;
+  var resumeTimer = null;
+  var dots = [];
+
+  parts.forEach(function (part, i) {
+    var dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "page-dot";
+    dot.setAttribute("aria-label", "Go to " + (part.getAttribute("aria-label") || part.id));
+    dot.addEventListener("click", function () {
+      clearTimeout(resumeTimer);
+      go(i);
+    });
+    dotsWrap.appendChild(dot);
+    dots.push(dot);
+  });
+
+  function mark() {
+    dots.forEach(function (d, n) {
+      d.setAttribute("aria-current", n === index ? "true" : "false");
+    });
+  }
+
+  mark();  /* show the starting section before any scroll/observer runs */
+
+  function go(i) {
+    index = (i + parts.length) % parts.length;
+    mark();
+    parts[index].scrollIntoView({
+      behavior: reduce.matches ? "auto" : "smooth",
+      block: "start"
+    });
+  }
+
+  function setPlaying(next) {
+    playing = next;
+    toggle.setAttribute("data-playing", String(playing));
+    toggle.setAttribute("aria-pressed", String(playing));
+    toggle.textContent = playing ? "Autoscroll on" : "Paused";
+    clearInterval(timer);
+    if (playing) timer = setInterval(function () { go(index + 1); }, DWELL);
+  }
+
+  function interrupt() {
+    if (!playing) return;
+    clearInterval(timer);
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(function () { if (playing) setPlaying(true); }, IDLE_RESUME);
+  }
+
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (evt) {
+    window.addEventListener(evt, function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest(".page-hud, .page-dots")) return;
+      interrupt();
+    }, { passive: true });
+  });
+
+  toggle.addEventListener("click", function () {
+    clearTimeout(resumeTimer);
+    setPlaying(!playing);
+  });
+
+  /* Keep the dots in sync with whatever part actually snapped. */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && e.intersectionRatio >= 0.55) {
+          var n = parts.indexOf(e.target);
+          if (n !== -1 && n !== index) { index = n; mark(); }
+        }
+      });
+    }, { threshold: [0.55, 1] });
+    parts.forEach(function (p) { io.observe(p); });
+  }
+
+  setPlaying(!reduce.matches);
+  if (reduce.addEventListener) {
+    reduce.addEventListener("change", function (e) {
+      if (e.matches) setPlaying(false);
+    });
+  }
+})();
+</script>
 </body>
 </html>

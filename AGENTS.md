@@ -31,6 +31,29 @@ carousel going transparent. Where the paragraphs below still describe the grid,
 the pill nav, the glass-tile hover or the Inter/Space Grotesk pairing, they are
 **history**, not instructions.
 
+**2026-12-11 — current build (owner-directed, from the `dummy-autoscroll.html`
+preview).** The page is now a three-screen autoscroll deck: `#hero`, `#work` and
+`#contact` each fill `100svh`, `html` carries `scroll-snap-type: y mandatory`
+with `scroll-snap-align: start` / `scroll-snap-stop: always`, and the trailing
+`<script id="autoscroll-js">` advances one screen every `DWELL` 5000 ms, loops
+hero → work → contact, and resumes 8 s after a wheel/touch/key pointer input.
+Controls: a fixed `.page-hud` top-right (`Autoscroll on` / `Paused` toggle,
+`aria-pressed`) and `.page-dots` on the right edge; both are excluded from the
+interrupt handler, dots are `aria-current="true"` and tapping one goes to that
+part. `prefers-reduced-motion` starts it paused and swaps snaps to instant. The
+footer is now *inside* `#contact` (absolutely bottom-pinned, no top border), so
+the `© Himath Rajapaksha · 2026` line is visible on the contact screen. The
+contact CTAs are three glossy `.gsb` slider buttons (Email me / LinkedIn /
+GitHub, coral `#F5907E → #E85D4A`, envelope + octocat icons, 240×64 px). The
+Tools & Technologies marquee now lives **inside `#work`**, below the carousel
+(with 28 px bottom padding so the hover ring is not clipped), and its chip hover
+still lights the tech-field wallpaper — `syncFieldMask()` fades the field out
+over the carousel band and back in over the strip (measured against the strip's
+top, not `#work`'s bottom), and `body.tech-on #work { background: transparent }`
+lets the fixed layer through. The hero doodle is enlarged (`min(80vw, 50svh)`,
+desktop `min(64vw, 58svh)`). The old `#contact` fragment-strip script was
+removed because `#contact` is now a real autoscroll stop.
+
 ## Brand facts (single source of truth)
 
 - **Name:** Himath Rajapaksha (full: R M Himath Hansada Rajapaksha)
@@ -142,7 +165,7 @@ here, don't reopen the closed ones.
 
 1. **RESOLVED (2026-10-27, restore): duplicate `checked` on nav radios** — single `checked` on `#nav-home`; `#nav-work`/`#nav-contact` carry none. (Spec resolves dup:checked to the LAST member, so the deployed build's no-JS first paint briefly showed "Work" active; scroll-spy sets the radio on load for everyone else — effectively zero delta.)
 2. **OPEN (deployed debt, inert): duplicate `.btn` rules** (~:294 px-based, ~:586 rem-based) — the later rem rule wins by cascade; consolidation must keep the later values, or nothing changes visually.
-3. **OPEN (deployed debt, inert): orphan CSS fragment** right after `.contact-info` — selectorless `outline`/`transition` declarations with a dangling `}`; browser-parsed as junk, zero effect. Remove only with the `.contact-info` dead-rule decision.
+3. **RESOLVED (2026-12-11, autoscroll port): orphan CSS fragment removed** — the selectorless `outline`/`transition` declarations with a dangling `}` that followed `.contact-info` were deleted when the autoscroll build went in; CSS brace counts now balance in every `<style>` block.
 4. **RESOLVED (2026-10-27, restore): stray extra `</div>`** in the projects section (after the grid close) — removed; markup balanced.
 5. **OPEN (deployed debt): dead selectors** `.hero-portrait img`/`.hero-portrait:hover img` (the hero `<img>` is the `.hero-portrait` element, so the descendant rule never matches), `.project-row`/`.project-row.reverse`, `.contact-info`. Deleting = invisible; RE-AIMING any of them = a visual change needing owner approval.
 6. **OPEN (deployed debt): `.section-label`/`.section-desc` unstyled** — "Selected Work" heading renders as a default-weight h2/p (deployed look). Styling them = visual change, owner's call.
@@ -163,6 +186,8 @@ here, don't reopen the closed ones.
 17. **REVERTED (2026-12-06, owner-directed): the blue page field was rejected.** A `#8EC3F7` field with a hue-matched palette (ink `#08213A`, muted `#2C4763`, accent `#0B4384`, border `rgba(8,33,58,.18)`), translucent-white chips/buttons, transparent section bands and ink-mixed shadows shipped for a few hours; the owner asked to keep the default coordination, so `:root` and every retuned rule are back to the deployed white-page values (`--bg #FFFFFF`, `--text #1A1A1A`, `--accent #E85D4A`, `--muted #6B6B6B`, `--border #E8E6E1`, opaque `.projects`/`.marquee-section`, `#888/#999/#666/#aaa` page greys). Do not re-apply the blue variant without a new owner directive. The trial build outside the repo at `blue-preview/` is now history, not a target.
 
 18. **RESOLVED (2026-12-08): 18-card grid (agent-skill + tooling batch)** — `j0bhunter`, `goblins-grimoire`, `passy` and `shadeshift` added as two pair rows between bytesmith and prompt-vault. Grid = eight pair-rows (16 regular) + two full-width rows (prompt-vault, 3y3) — no empty cell. Tiles all 1672×941: j0bhunter / goblins-grimoire / shadeshift are HTML mocks rendered in headless Chrome (Inter, no live deploy); passy is a live capture of `passy-nine.vercel.app` (viewport 1248×702 at 2×, downscaled) with the phrase filled so the generated password is visible. Card links: GitHub for the three repos, the Vercel deployment for Passy. A project-name oddity to remember: the ShadeShift asset is `shadeshift.png` (lowercase, matching the other tile filenames) while the repo is `ShadeShift`.
+19. **CHANGED (2026-12-11): three-screen autoscroll lock shipped** — the page is no longer a free-scrolling document; `html` is `scroll-snap-type: y mandatory` with `#hero`/`#work`/`#contact` each at `100svh` and `.footer` at `scroll-snap-align: none`. Autoscroll (`<script id="autoscroll-js">`) runs 5 s per screen, loops, and pauses 8 s on manual input; the `.page-hud` toggle and `.page-dots` are the only navigation. Verified `#hero`/`#work`/`#contact` all have `offsetHeight == scrollHeight == innerHeight` at 1440×900 and 390×844 (mobile `svh` can read ~6 px above `innerHeight` in headless emulation — a known emulation artifact, not page overflow). The hero doodle is larger (`min(80vw, 50svh)`; desktop `min(64vw, 58svh)`). The `#contact` fragment-strip script was deleted — contact is now a real stop. If adding sections, add them to the `parts` array and give them the same snap CSS, or the lock will skip them.
+20. **OPEN (2026-12-11, cosmetic): `.contact-info` / `.project-row` dead rules still present** — kept as deployed debt (see item 5). `.contact-info`'s orphan fragment is gone; the rules themselves remain and are inert.
 
 ## Do not
 
