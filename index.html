@@ -1449,6 +1449,15 @@ body.tech-on .marquee-item:hover { background: #fff; }
        SCRIPTS
        ============================================ -->
   <script>
+    // Drop a stale #contact fragment left over from the old card links —
+    // nothing on the page anchors there anymore, so the address bar should
+    // read himath.work, not himath.work/#contact.
+    (function() {
+      if (location.hash === '#contact' && history.replaceState) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+    })();
+
     // Hero title rotator — character scramble, zero layout shift
     (function() {
       var wrap = document.querySelector('.flip-wrap');
