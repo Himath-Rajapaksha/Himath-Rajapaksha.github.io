@@ -3,6 +3,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" id="theme-color-meta" content="#FFFFFF">
+  <script id="theme-controller">
+  /* Universal theme controller
+     Modes: auto (default, follows OS/browser prefers-color-scheme live),
+            light (manual override), dark (manual override).
+     Clicking the HUD button cycles Auto -> Light -> Dark -> Auto.
+     Shift-click jumps straight back to Auto. Choice is stored in
+     localStorage; stale pre-v2 overrides are ignored via a fresh key. */
+  (function () {
+    var KEY = 'himath-theme-v2';
+    var MODES = ['auto', 'light', 'dark'];
+    var root = document.documentElement;
+    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function stored() {
+      try {
+        var v = localStorage.getItem(KEY);
+        return (v === 'auto' || v === 'light' || v === 'dark') ? v : null;
+      } catch (e) { return null; }
+    }
+    function mode() { return stored() || 'auto'; }
+    function system() { return (mq && mq.matches) ? 'dark' : 'light'; }
+    function resolved() { var m = mode(); return m === 'auto' ? system() : m; }
+
+    function apply(theme, announce) {
+      var prev = root.getAttribute('data-theme');
+      var m = mode();
+      root.setAttribute('data-theme', theme);
+      root.setAttribute('data-theme-mode', m);
+      root.style.colorScheme = theme;
+      var meta = document.getElementById('theme-color-meta');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#020403' : '#FFFFFF');
+      if (announce) {
+        document.dispatchEvent(new CustomEvent('themechange', {
+          detail: { theme: theme, mode: m, changed: prev !== theme, manual: m !== 'auto' }
+        }));
+      }
+    }
+
+    apply(resolved(), false);
+
+    if (mq) {
+      var onSystem = function () {
+        if (mode() === 'auto') apply(system(), true);
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onSystem);
+      else if (mq.addListener) mq.addListener(onSystem);
+    }
+
+    window.__theme = {
+      get: function () { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; },
+      mode: function () { return mode(); },
+      isManual: function () { return mode() !== 'auto'; },
+      set: function (m) {
+        if (MODES.indexOf(m) === -1) return;
+        try {
+          if (m === 'auto') localStorage.removeItem(KEY);
+          else localStorage.setItem(KEY, m);
+        } catch (e) {}
+        apply(resolved(), true);
+      },
+      auto: function () { this.set('auto'); },
+      toggle: function () {
+        var next = MODES[(MODES.indexOf(mode()) + 1) % MODES.length];
+        this.set(next);
+      }
+    };
+  })();
+  </script>
+
   <title>Himath.work</title>
   <meta name="description" content="Application Security Engineer based in Colombo, Sri Lanka. Building secure software with RBAC, PostgreSQL RLS, hardened APIs. Open to remote/hybrid AppSec internships.">
   <meta name="keywords" content="Himath Rajapaksha, Application Security Engineer, Full-Stack Developer, DevSecOps, Colombo Sri Lanka, RBAC, PostgreSQL, API Security, Secure Software Engineering">
@@ -1530,6 +1600,301 @@ body.tech-on .marquee-item:hover { background: #fff; }
     .page-toggle:hover .page-toggle-label { transform: none; }
   }
 </style>
+
+<!-- ============================================================
+     OBSIDIAN DARK THEME — dummy preview only (index-obsidian.html)
+     Base: Obsidian #020403 (2, 4, 3)
+     ============================================================ -->
+<style id="light-theme-tokens">
+  /* Light (white) theme keeps the original layout but uses the same brand
+     palette: Obsidian #020403 as black, Orange-Red #FF4500 as accent. */
+  html[data-theme="light"] {
+    --text: #020403;
+    --accent: #FF4500;
+    --accent-hi: #FF6A33;
+  }
+  html[data-theme="light"] .pgx-pill { color: #020403; }
+  html[data-theme="light"] .pgx-card:hover .pgx-pill,
+  html[data-theme="light"] .pgx-card:focus-visible .pgx-pill {
+    background: #020403;
+    color: #FDFCFA;
+  }
+  html[data-theme="light"] .btn-dark { background: #020403; color: #FDFCFA; }
+  html[data-theme="light"] .btn-dark:hover { background: #1A1F1D; }
+  html[data-theme="light"] .btn-light { color: #020403; }
+  html[data-theme="light"] .cbtn:hover,
+  html[data-theme="light"] .page-toggle:hover {
+    background-color: #FF6A33;
+    box-shadow: 4px 5px 16px rgba(255, 69, 0, 0.25);
+  }
+</style>
+
+<style id="theme-toggle-css">
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    transition: background-color .25s, border-color .25s, color .25s, box-shadow .25s, transform .2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .theme-toggle:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.22);
+  }
+  .theme-toggle:active { transform: scale(.93); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .theme-icon { width: 15px; height: 15px; display: none; }
+  html[data-theme-mode="auto"] .theme-icon-auto,
+  html[data-theme-mode="light"] .theme-icon-sun,
+  html[data-theme-mode="dark"] .theme-icon-moon,
+  html:not([data-theme-mode]) .theme-icon-auto { display: block; }
+  @media (prefers-reduced-motion: reduce) {
+    .theme-toggle { transition: none; }
+  }
+</style>
+
+<style id="obsidian-theme">
+  /* Universal theme controller: light design is the base stylesheet.
+     These obsidian overrides apply when <html data-theme="dark">, which the
+     head controller sets from prefers-color-scheme or the manual HUD toggle.
+     Neutrals: Obsidian #020403 (black) + Vista White #FDFCFA (white)
+     Accent: Orange-Red #FF4500 */
+
+  /* Neutrals: Obsidian #020403 (black) + Vista White #FDFCFA (white) */html[data-theme="dark"] {
+    --bg: #020403;
+    --text: #FDFCFA;
+    --white: #FDFCFA;
+    --accent: #FF4500;
+    --accent-hi: #FF6A33;
+    --muted: #8B9691;
+    --border: #1A211E;
+    --card-bg: #0A0F0D;
+    --surface: #0D1310;
+    color-scheme: dark;
+  }
+html[data-theme="dark"] {
+    /* The page background lives on <html> so it propagates to the canvas.
+       If <body> painted it instead, its block background would sit above
+       #techbg (z-index:-1) and hide the sticker field. */
+    background:
+      radial-gradient(1100px 680px at 50% -12%, rgba(255, 69, 0, 0.075), transparent 62%),
+      radial-gradient(900px 620px at 100% 100%, rgba(94, 160, 136, 0.055), transparent 66%),
+      var(--bg);
+    background-attachment: fixed;
+    color-scheme: dark;
+    scrollbar-color: #1D2622 #020403;
+  }
+html[data-theme="dark"] body {
+    background: transparent;
+    color: var(--text);
+  }
+html[data-theme="dark"] ::selection { background: var(--accent); color: #070A08; }
+
+
+  /* ---------- hero ---------- */html[data-theme="dark"] .eyebrow {
+    color: var(--muted);
+    background: rgba(253, 252, 250, 0.04);
+    border-color: rgba(253, 252, 250, 0.1);
+  }
+html[data-theme="dark"] .headline { color: var(--text); }
+html[data-theme="dark"] .flip-wrap { color: var(--accent-hi); }
+html[data-theme="dark"] .hero-subtitle { color: var(--muted); }
+
+
+  /* The doodle is black line art on pure white. Inverting turns the plate
+     black and the ink white; screen-blend drops the black plate into the
+     obsidian page so the figure floats with no visible rectangle.
+     .hero-content's z-index:2 would create a stacking context and trap the
+     blend (black plate over transparent = visible box), so release it. */html[data-theme="dark"] .hero-content { z-index: auto; }
+html[data-theme="dark"] .hero-portrait--doodle {
+    filter: invert(1);
+    mix-blend-mode: screen;
+    opacity: 0.92;
+  }
+html[data-theme="dark"] .btn-primary {
+    background: var(--text);
+    color: var(--bg);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+  }
+html[data-theme="dark"] .btn-primary:hover {
+    background: #FDFCFA;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.65);
+  }
+html[data-theme="dark"] .btn-ghost {
+    background: rgba(253, 252, 250, 0.05);
+    color: var(--text);
+    border-color: rgba(253, 252, 250, 0.12);
+  }
+html[data-theme="dark"] .btn-ghost:hover { background: rgba(253, 252, 250, 0.09); }
+
+
+  /* ---------- tools marquee ---------- */html[data-theme="dark"] .marquee-section { background: transparent; }
+html[data-theme="dark"] .marquee-label { color: var(--text); }
+html[data-theme="dark"] .marquee-item {
+    background: #0B100E;
+    color: #DCE4E1;
+    border: 1px solid rgba(253, 252, 250, 0.07);
+  }
+html[data-theme="dark"] .marquee-item:hover {
+    background: #141C19;
+    border-color: rgba(253, 252, 250, 0.16);
+    color: #FDFCFA;
+  }
+html[data-theme="dark"] body.tech-on .marquee-item {
+    background: rgba(10, 15, 13, 0.84);
+    color: #E9F0ED;
+    border-color: rgba(253, 252, 250, 0.11);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+html[data-theme="dark"] body.tech-on .marquee-item:hover { background: #111814; }
+html[data-theme="dark"] .marquee-item.is-hot {
+    background: #121A17 !important;
+    color: #FDFCFA;
+    border-color: rgba(253, 252, 250, 0.22) !important;
+  }
+
+
+  /* ---------- projects carousel ---------- */html[data-theme="dark"] .pgx { background: transparent; }
+html[data-theme="dark"] .pgx-title { color: var(--text); }
+html[data-theme="dark"] .pgx-desc { color: var(--muted); }
+html[data-theme="dark"] .pgx-card {
+    background: #080C0A;
+    border-color: rgba(253, 252, 250, 0.1);
+    box-shadow:
+      0 26px 64px -18px rgba(0, 0, 0, 0.9),
+      0 0 0 1px rgba(253, 252, 250, 0.03);
+  }
+html[data-theme="dark"] .pgx-card.is-active {
+    border-color: oklch(0.68 0.16 var(--h) / 0.55);
+    box-shadow:
+      0 30px 76px -14px oklch(0.42 0.14 var(--h) / 0.55),
+      0 0 0 1px oklch(0.68 0.16 var(--h) / 0.3),
+      0 0 46px -12px oklch(0.55 0.15 var(--h) / 0.35);
+  }
+html[data-theme="dark"] .pgx-card:focus-visible {
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  }
+html[data-theme="dark"] .pgx-pill {
+    background: rgba(4, 8, 6, 0.78);
+    color: #FDFCFA;
+    border: 1px solid rgba(253, 252, 250, 0.17);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+html[data-theme="dark"] .pgx-card:hover .pgx-pill,
+  html[data-theme="dark"] .pgx-card:focus-visible .pgx-pill {
+    background: var(--accent);
+    color: #070A08;
+    border-color: transparent;
+  }
+html[data-theme="dark"] .pgx-btn {
+    background: rgba(253, 252, 250, 0.025);
+    border-color: var(--border);
+    color: var(--text);
+  }
+html[data-theme="dark"] .pgx-btn:hover {
+    background: #131B18;
+    border-color: rgba(253, 252, 250, 0.2);
+    color: #FDFCFA;
+  }
+html[data-theme="dark"] .pgx-count { color: var(--muted); }
+html[data-theme="dark"] .pgx-div { background: var(--border); }
+html[data-theme="dark"] .pgx-pause { border-color: transparent; color: var(--muted); }
+html[data-theme="dark"] .pgx-pause:hover { color: var(--text); }
+html[data-theme="dark"] .pgx-cap-title { color: var(--text); }
+html[data-theme="dark"] .pgx-cap-sub { color: var(--muted); }
+
+
+  /* ---------- legacy projects grid (dark parity) ---------- */html[data-theme="dark"] .projects { background: var(--bg); }
+html[data-theme="dark"] .pc-frost::after {
+    background:
+      linear-gradient(to top, rgba(5, 9, 7, 0.9), rgba(5, 9, 7, 0.68) 42%, rgba(5, 9, 7, 0.22) 76%, rgba(5, 9, 7, 0)),
+      linear-gradient(to top, rgba(253, 252, 250, 0.04), rgba(253, 252, 250, 0) 68%);
+  }
+html[data-theme="dark"] .pc-title { color: #FDFCFA; }
+html[data-theme="dark"] .pc-meta { color: rgba(242, 247, 244, 0.72); }
+html[data-theme="dark"] .pc-cta {
+    color: #FDFCFA;
+    background: rgba(12, 18, 15, 0.82);
+    border-color: rgba(253, 252, 250, 0.18);
+  }
+html[data-theme="dark"] .project-card::before {
+    background: radial-gradient(95% 95% at 0% 0%, rgba(253, 252, 250, 0.9), rgba(253, 252, 250, 0) 58%);
+  }
+
+
+  /* ---------- contact ---------- */html[data-theme="dark"] .contact-socials a {
+    background: var(--card-bg);
+    border-color: rgba(253, 252, 250, 0.1);
+    color: var(--muted);
+  }
+html[data-theme="dark"] .contact-socials a:hover {
+    color: var(--accent-hi);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+  }
+html[data-theme="dark"] .contact-heading { color: var(--text); }
+html[data-theme="dark"] .contact-heading em { color: var(--accent-hi); }
+html[data-theme="dark"] .contact-info { color: var(--muted); }
+html[data-theme="dark"] .btn-dark { background: var(--text); color: var(--bg); }
+html[data-theme="dark"] .btn-dark:hover { background: #FDFCFA; }
+html[data-theme="dark"] .btn-light { background: #121916; color: var(--text); }
+html[data-theme="dark"] .btn-light:hover { background: #1A231F; }
+html[data-theme="dark"] .footer { border-top-color: var(--border); }
+html[data-theme="dark"] .footer-copy,
+  html[data-theme="dark"] .footer-contact { color: #6B7772; }
+html[data-theme="dark"] .footer-links a { color: var(--muted); }
+html[data-theme="dark"] .footer-links a:hover { color: var(--accent-hi); }
+html[data-theme="dark"] .cbtn,
+  html[data-theme="dark"] .page-toggle {
+    color: #070A08;
+    box-shadow: 4px 5px 14px rgba(0, 0, 0, 0.5);
+  }
+html[data-theme="dark"] .cbtn:hover,
+  html[data-theme="dark"] .page-toggle:hover {
+    background-color: var(--accent-hi);
+    box-shadow: 4px 5px 20px rgba(255, 69, 0, 0.3);
+  }
+html[data-theme="dark"] .cbtn:focus-visible,
+  html[data-theme="dark"] .page-toggle:focus-visible { outline-color: var(--accent-hi); }
+html[data-theme="dark"] .page-toggle {
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+  }
+html[data-theme="dark"] .page-dot { border-color: #4A5651; }
+html[data-theme="dark"] .page-dot[aria-current="true"],
+  html[data-theme="dark"] .page-dot:hover {
+    background: var(--accent-hi);
+    border-color: var(--accent-hi);
+  }
+
+
+  /* ---------- tech sticker field ---------- */html[data-theme="dark"] body.tech-on .hero-portrait { mix-blend-mode: screen; }
+html[data-theme="dark"] .tb-wash { opacity: 0.11; }
+html[data-theme="dark"] .tb-layer { opacity: 0.68; }
+html[data-theme="dark"] .tb-t {
+    /* brighten the darker brand colours so they read on obsidian */
+    color: color-mix(in srgb, var(--tc, #8B9691) 62%, #FDFCFA 38%);
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+  }
+@media (prefers-reduced-motion: reduce) {
+html[data-theme="dark"] .hero-portrait--doodle { transition: none; }
+
+  }
+
+  </style>
 </head>
 <body>
 <div id="techbg" aria-hidden="true"><div class="tb-wash"></div><div class="tb-layer"></div></div>
@@ -2360,16 +2725,31 @@ body.tech-on .marquee-item:hover { background: #fff; }
 
   /* ---- per-project colour field ------------------------------------- */
   var washLayers = [];
+  function washIsDark() {
+    return document.documentElement.getAttribute('data-theme') === 'dark';
+  }
+  function washGradient(h) {
+    if (washIsDark()) {
+      return 'radial-gradient(118% 96% at 50% 58%, oklch(0.235 0.055 ' + h + ' / 0.9) 0%, oklch(0.17 0.038 ' + h + ' / 0.72) 44%, oklch(0.09 0.02 ' + h + ' / 0.4) 72%, transparent 94%),' +
+        'radial-gradient(80% 60% at 10% 16%, oklch(0.2 0.03 ' + h + ' / 0.5) 0%, transparent 70%)';
+    }
+    return 'radial-gradient(118% 96% at 50% 58%, oklch(0.945 0.058 ' + h + ') 0%, oklch(0.963 0.042 ' + h + ') 44%, oklch(0.982 0.022 ' + h + ') 72%, transparent 94%),' +
+      'radial-gradient(80% 60% at 10% 16%, oklch(0.972 0.026 ' + h + ') 0%, transparent 70%)';
+  }
   slots.forEach(function (slot, i) {
     var h = hueAt(i);
     var layer = document.createElement('div');
     layer.className = 'pgx-wash-layer';
-    layer.style.backgroundImage =
-      'radial-gradient(118% 96% at 50% 58%, oklch(0.945 0.058 ' + h + ') 0%, oklch(0.963 0.042 ' + h + ') 44%, oklch(0.982 0.022 ' + h + ') 72%, transparent 94%),' +
-      'radial-gradient(80% 60% at 10% 16%, oklch(0.972 0.026 ' + h + ') 0%, transparent 70%)';
+    layer.style.backgroundImage = washGradient(h);
     washHost.insertBefore(layer, washHost.firstChild);
     washLayers.push(layer);
   });
+  function syncWashTheme() {
+    for (var i = 0; i < washLayers.length; i++) {
+      washLayers[i].style.backgroundImage = washGradient(hueAt(i));
+    }
+  }
+  document.addEventListener('themechange', syncWashTheme);
 
   /* ---- state sync --------------------------------------------------- */
   function syncLive() {
@@ -2608,6 +2988,11 @@ body.tech-on .marquee-item:hover { background: #fff; }
       <svg class="page-toggle-icon ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z"/></svg>
       <span class="page-toggle-label">Paused</span>
     </button>
+    <button class="theme-toggle" type="button" aria-label="Theme: Auto. Switch to Light theme" aria-pressed="false" title="Theme: Auto — click to cycle Auto / Light / Dark">
+      <svg class="theme-icon theme-icon-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg>
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/></svg>
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a.7.7 0 0 0-.9-.85A10 10 0 1 0 21.25 15.5a.7.7 0 0 0-.85-.9Z"/></svg>
+    </button>
 </div>
 <nav class="page-dots" aria-label="Sections"></nav>
 
@@ -2709,6 +3094,30 @@ body.tech-on .marquee-item:hover { background: #fff; }
       if (e.matches) setPlaying(false);
     });
   }
+})();
+</script>
+<script id="theme-toggle-js">
+(function () {
+  var btn = document.querySelector('.theme-toggle');
+  if (!btn || !window.__theme) return;
+  var NAMES = { auto: 'Auto', light: 'Light', dark: 'Dark' };
+  function syncBtn() {
+    var m = window.__theme.mode();
+    var dark = window.__theme.get() === 'dark';
+    var next = { auto: 'light', light: 'dark', dark: 'auto' }[m];
+    var cur = 'Theme: ' + NAMES[m] + (m === 'auto' ? ' (currently ' + (dark ? 'dark' : 'light') + ')' : '');
+    var label = cur + '. Switch to ' + NAMES[next] + ' theme';
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('aria-pressed', String(m !== 'auto'));
+    btn.setAttribute('title', label + ' — click cycles Auto / Light / Dark');
+  }
+  btn.addEventListener('click', function (ev) {
+    if (ev.shiftKey) window.__theme.auto();
+    else window.__theme.toggle();
+    syncBtn();
+  });
+  document.addEventListener('themechange', syncBtn);
+  syncBtn();
 })();
 </script>
 </body>
